@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Live site | https://mutexhealthcare.vercel.app/ |
-| Code | https://github.com/realme999/mutexhealthcare2 (branch `main`) |
+| Code | https://github.com/vinod12123/Mutex_Health_care (branch `main`) |
 | Hosting | Vercel (static files and clean addresses, set up in `vercel.json`) |
 | Parent company | Mutex Corp, https://mutexcorp.com/ |
 | Last reviewed | 20 November 2026 |
