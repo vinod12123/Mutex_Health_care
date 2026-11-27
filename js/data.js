@@ -11,7 +11,7 @@
     short: 'Mutex',
     phone: '+1 (469) 441-3937',
     phoneHref: 'tel:+14694413937',
-    email: 'info@mutexcorp.com',
+    email: 'info@mutexhealth.com',
     address: ['9355 John W. Elliott Dr #25', 'Frisco, TX 75033'],
     mapHref: 'https://www.google.com/maps/search/?api=1&query=9355+John+W.+Elliott+Dr+%2325%2C+Frisco%2C+TX+75033',
     hours: 'Mon–Fri · 8am–6pm CT',

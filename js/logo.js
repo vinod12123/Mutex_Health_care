@@ -1,5 +1,5 @@
 /* Mutex Healthcare Staffing — logo.
-   The MUTEX wordmark is redrawn as vector from the Mutex Corp logo. The healthcare version adds a
+   The MUTEX wordmark is redrawn as vector from the original Mutex logo. The healthcare version adds a
    first-aid tile in the light green of nurses' scrubs (white cross, navy heartbeat through it)
    and the name underneath, in Mutex blue. Standalone copies live in assets/brand/.
    MX.logoSVG(id, light, standalone)

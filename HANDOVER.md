@@ -5,7 +5,6 @@
 | Live site | https://mutexhealth.com/ (custom domain on Vercel; `www.mutexhealth.com` also works) |
 | Code | https://github.com/vinod12123/Mutex_Health_care (branch `main`, the only repository in use) |
 | Hosting | Vercel, no build step (static files and clean addresses, set up in `vercel.json`) |
-| Parent company | Mutex Corp, https://mutexcorp.com/ |
 | Last reviewed | 27 November 2026 |
 
 **Status on 27 November 2026:** mutexhealth.com serves the latest code. Pages, scripts, security headers and the form function all work, and the internal files (`HANDOVER.md`, `build/`, `.claude/`) are not served. Still to do: forms do not send yet (Microsoft 365 settings missing in Vercel), and search markup still names the old `vercel.app` address. See **Open items** at the end.
@@ -134,12 +133,12 @@ Until the settings below are added in Vercel, the function answers "not configur
 1. **Microsoft Entra admin center** (entra.microsoft.com) → App registrations → New registration. Name: `Mutex website forms`, single tenant, no redirect URI.
 2. In the new app: **API permissions** → Add a permission → Microsoft Graph → **Application permissions** → `Mail.Send` → Add. Then **Grant admin consent**.
 3. **Certificates & secrets** → New client secret (24 months). Copy the secret **Value** straight into Vercel (step 5). It is shown only once.
-4. Recommended: limit the app to the one mailbox, so it cannot send as anyone else. In Exchange Online PowerShell: `New-ApplicationAccessPolicy -AppId <client id> -PolicyScopeGroupId info@mutexcorp.com -AccessRight RestrictAccess -Description "Website forms"`.
+4. Recommended: limit the app to the one mailbox, so it cannot send as anyone else. In Exchange Online PowerShell: `New-ApplicationAccessPolicy -AppId <client id> -PolicyScopeGroupId info@mutexhealth.com -AccessRight RestrictAccess -Description "Website forms"`.
 5. **Vercel** → the project → Settings → Environment Variables (Production), add:
    - `M365_TENANT_ID`: Directory (tenant) ID, from the app's Overview page
    - `M365_CLIENT_ID`: Application (client) ID, from the same page
    - `M365_CLIENT_SECRET`: the secret value from step 3
-   - `MAIL_FROM`: the mailbox to send from, e.g. `info@mutexcorp.com`
+   - `MAIL_FROM`: the mailbox to send from, e.g. `info@mutexhealth.com`
    - `MAIL_TO`: who receives submissions, comma-separated (optional; defaults to `MAIL_FROM`)
 6. Vercel → Deployments → the latest one → **Redeploy**, so the function sees the new settings.
 7. Send a test from each of the six forms on the live site. If an email does not arrive, Vercel → the project → Logs shows the function's error (for example a missing permission).
@@ -183,7 +182,7 @@ Photos are protected against casual copying: the right-click menu, dragging and 
 
 ## Assets and credits
 
-- Logos: `assets/brand/`. `mutex-logo-original.png` is the original taken from mutexcorp.com, and the SVGs are traced versions. The logo tile is the teal-green of nurses' scrubs (`#4fcdd0` to `#1d97a3`, `MX.LOGO_GREEN` in `js/logo.js`) with a white cross; the wordmark is Mutex blue; the browser-tab icon is `assets/favicon.svg`.
+- Logos: `assets/brand/`. `mutex-logo-original.png` is the original Mutex logo, and the SVGs are traced versions. The logo tile is the teal-green of nurses' scrubs (`#4fcdd0` to `#1d97a3`, `MX.LOGO_GREEN` in `js/logo.js`) with a white cross; the wordmark is Mutex blue; the browser-tab icon is `assets/favicon.svg`.
 - City photos: `assets/cities/`, from Wikimedia Commons under free licences, cropped and resized. Each one is listed with author and licence on `photo-credits.html`. **If you add a photo, add its credit to `build/photo-credits.json`.** Cities without a photo get a drawn scene instead.
 - Photos of people: `assets/people/`, one per page, named after the page (`travel-nursing.jpg` goes with `travel-nursing.html`). The build puts the photo behind that page's hero automatically: drop in a JPG with the page's name and rebuild. The home page (`index.html`), `employers.html` and `about.html` are hand-written, so their photos are written directly in the HTML. Some photos come from Unsplash (free licence) and many were generated with AI (Z-Image-Turbo, Apache-2.0), including the home page team and the destination explorer's travel nurses (`vibe-*.jpg`). `build/people-photos.json` records the source of each one and feeds the credits page, which also says the AI-generated people are not real. Keep originals 2,400 px on the long side, sharp and with no blurred background, then run `python build/photo-sizes.py`.
 - Fonts: Source Serif 4 (headings) and Plus Jakarta Sans (text), loaded from Google Fonts.

@@ -6,7 +6,7 @@
      M365_TENANT_ID      Directory (tenant) ID of the Microsoft 365 organisation
      M365_CLIENT_ID      Application (client) ID of the app registration "Mutex website forms"
      M365_CLIENT_SECRET  Client secret of that app registration (keep it secret)
-     MAIL_FROM           Mailbox the emails are sent from, e.g. info@mutexcorp.com
+     MAIL_FROM           Mailbox the emails are sent from, e.g. info@mutexhealth.com
      MAIL_TO             Where submissions go (comma-separated; defaults to MAIL_FROM)
    Until they are set, the function answers 503 and the site shows the phone number and email instead.
 
