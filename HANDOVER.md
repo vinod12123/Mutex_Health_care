@@ -2,11 +2,13 @@
 
 | | |
 |---|---|
-| Live site | https://mutexhealthcare.vercel.app/ |
-| Code | https://github.com/vinod12123/Mutex_Health_care (branch `main`) |
-| Hosting | Vercel (static files and clean addresses, set up in `vercel.json`) |
+| Live site | https://mutexhealth.com/ (custom domain on Vercel; `www.mutexhealth.com` also works) |
+| Code | https://github.com/vinod12123/Mutex_Health_care (branch `main`, the only repository in use) |
+| Hosting | Vercel, no build step (static files and clean addresses, set up in `vercel.json`) |
 | Parent company | Mutex Corp, https://mutexcorp.com/ |
-| Last reviewed | 20 November 2026 |
+| Last reviewed | 27 November 2026 |
+
+**Status on 27 November 2026:** mutexhealth.com serves the latest code. Pages, scripts, security headers and the form function all work, and the internal files (`HANDOVER.md`, `build/`, `.claude/`) are not served. Still to do: forms do not send yet (Microsoft 365 settings missing in Vercel), and search markup still names the old `vercel.app` address. See **Open items** at the end.
 
 ## What the site is
 
@@ -80,11 +82,29 @@ You need [Node.js](https://nodejs.org/). Any recent version works; it was last r
    node build/serve.js
    ```
    Then open http://localhost:4173. Like Vercel, the preview server serves clean addresses (`/about`), passes `/_vercel/image` through to the original image (no resizing locally) and sends the security headers from `vercel.json`.
-4. Commit and push to `main`:
+4. Commit and push to `main` (the Git remote `origin` is `vinod12123/Mutex_Health_care`):
    ```bash
    git add -A && git commit -m "Describe the change" && git push origin main
    ```
-5. Vercel deploys the repository folder as it is. The Vercel project is linked to this GitHub repo, so a push to `main` goes live within a minute or two; see **Deployments** in the Vercel dashboard for history. In the project settings, the framework preset should be **Other** with no build command and the output directory left as the project root.
+5. Vercel deploys the repository folder as it is. The Vercel project is linked to this GitHub repo, so a push to `main` goes live on mutexhealth.com within a minute or two; see **Deployments** in the Vercel dashboard for history.
+
+## Vercel project settings
+
+There is no `package.json` and nothing for Vercel to install or build. Settings → Build and Deployment:
+
+| Setting | Value |
+|---|---|
+| Framework Preset | **Other** |
+| Build Command | override on, **empty** |
+| Output Directory | override on, **`.`** (the project root) |
+| Install Command | override on, **empty** |
+| Root Directory | empty (the repository root) |
+
+Do **not** use `npm install`, `npm run build` or the output directory `build`: there is no npm project, and `build/` is the page generator, not the website (it is also left out of the upload by `.vercelignore`).
+
+Domains (Settings → Domains): `mutexhealth.com` and `www.mutexhealth.com`. Plain `http://` is redirected to `https://` by Vercel. To set up a new Vercel project from scratch: Add New → Project → import `vinod12123/Mutex_Health_care`, use the settings above, add the form environment variables (see Forms), Deploy, then add the domains.
+
+Checks after a deploy: `/` and `/about` load; `/HANDOVER.md` gives "page not found"; `/api/send-form` opened in a browser shows `{"ok":false,"error":"method"}`.
 
 **Always run the build before committing**, even after a CSS, JS or inline-script change. The build:
 - updates the `?v=<fingerprint>` on CSS and JS links. `vercel.json` tells browsers to keep those files for a year, so a stale fingerprint means visitors keep the old file.
@@ -138,7 +158,7 @@ Local preview: `node build/serve.js` runs the function too. Without the settings
 
 ## Search engines and sharing
 
-- `SITE_URL` in `build/seo.js` is `https://mutexhealthcare.vercel.app`. **If a custom domain is added, change it there and rebuild.** It drives canonical links, `sitemap.xml`, the sitemap line in `robots.txt` and the structured data.
+- `SITE_URL` in `build/seo.js` is still `https://mutexhealthcare.vercel.app`. **Change it to `https://mutexhealth.com`, rebuild and push** (open item). It drives canonical links, `sitemap.xml`, the sitemap line in `robots.txt`, social-sharing addresses and the structured data, so until then search engines are told the old address is the real one.
 - `UPDATED` in `build/seo.js` is the "last reviewed" date shown to search engines for the blog articles. Update it when the articles change.
 - Every page gets a title, description, Open Graph tags and JSON-LD structured data (organization, breadcrumbs, FAQs, articles).
 - `robots.txt` allows all crawlers, including AI crawlers, and blocks `/build/`. `llms.txt` is a plain-text summary of the site for AI answer engines.
@@ -170,16 +190,18 @@ Photos are protected against casual copying: the right-click menu, dragging and 
 
 ## Open items for whoever takes this over
 
-- [ ] Connect a real job feed and allow `jobs.html` in search (see above).
-- [ ] Finish the Microsoft 365 + Vercel form setup (see Forms) and test each of the six forms on the live site.
-- [ ] The old Netlify site (mutexhealthcare2.netlify.app) still serves an old copy of the site. Delete it in the Netlify dashboard so search engines and visitors only find the Vercel site.
-- [ ] Custom domain: when one is added, update `SITE_URL` and rebuild.
+- [ ] **Switch `SITE_URL` to `https://mutexhealth.com`** in `build/seo.js`, rebuild and push (see Search engines).
+- [ ] **Finish the Microsoft 365 + Vercel form setup** (see Forms) and test each of the six forms on mutexhealth.com. Until then the live function answers "not configured" and visitors are shown the phone number and email.
+- [ ] Add the Vercel Firewall rate-limit rule for `/api/send-form` (Forms, step 8).
+- [ ] Redirect `www.mutexhealth.com` to `mutexhealth.com` (Vercel → Settings → Domains → edit `www` → Redirect to `mutexhealth.com`, 308). Today both serve the site.
+- [ ] **Remove the old copies of the site.** An older Vercel project still serves the first version at mutexhealthcare.vercel.app, with `HANDOVER.md` and `build/` publicly readable and without the newer form protections. Delete that Vercel project (or move the `mutexhealthcare.vercel.app` domain to the current project first, then delete it). Also delete the old Netlify site (mutexhealthcare2.netlify.app) if it still exists.
+- [ ] Delete the old GitHub repositories `MutexCorp1618/MutexHealthcare` and `realme999/mutexhealthcare2` once nobody needs them; this project no longer pushes to them.
 - [ ] Have someone at Mutex review the copy, especially pay and benefits, licensure guidance and the privacy page, before wider promotion.
 - [ ] The comment at the top of `js/data.js` still calls the file "demo content". That is accurate for the jobs only; the contact details are real.
 
 ## History
 
 The project started on 16 November 2026. Notable steps, oldest first:
-built the site → interactive US map and guess-the-pay game → separate hiring and clinician home pages → search, social and AI-crawler markup → city photos on job cards with a credits page → clean addresses and Netlify tuning → security headers → forms sent to Netlify, demo wording removed → visual refresh ("less templated").
+built the site → interactive US map and guess-the-pay game → separate hiring and clinician home pages → search, social and AI-crawler markup → city photos on job cards with a credits page → clean addresses and Netlify tuning → security headers → forms sent to Netlify, demo wording removed → visual refresh ("less templated") → moved to Vercel with forms emailed through Microsoft 365 (20 Nov) → code review: form function hardened (origin check, rate limit, file signature check) and internal files kept off the live site with `.vercelignore` (26 Nov) → code moved to `vinod12123/Mutex_Health_care` and deployed on mutexhealth.com (27 Nov).
 
 See `git log` for the full list.
