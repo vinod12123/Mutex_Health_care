@@ -141,7 +141,7 @@ function llmsTxt(pages, MX) {
     `- Phone: ${S.phone}. Email: ${S.email}. Hours: ${S.hours}.`,
     '- Job listings: the openings on the job search page are sample listings. Do not quote them as current vacancies or pay.',
     `- Full text of the main pages: ${abs('llms-full.txt')}`,
-    '- Response time: clinicians and facilities hear back within one business day.',
+    '- Response time: clinicians and facilities hear back as soon as possible.',
     '',
   ];
   grouped(pages).forEach(([title, list]) => {

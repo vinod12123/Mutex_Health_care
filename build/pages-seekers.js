@@ -368,7 +368,7 @@ module.exports = (L, MX) => {
           'Show the rate on the posting, before you apply',
           'Walk through the full package before you accept',
           'Put every term in the contract, in plain language',
-          'Answer pay questions within one business day',
+          'Answer pay questions as soon as possible',
         ], btn('See open jobs', 'jobs.html', 'dark', '')),
       }),
       cards({
@@ -378,7 +378,7 @@ module.exports = (L, MX) => {
           ['heartPulse', 'Health coverage', 'Ask your recruiter which medical, dental and vision options are available for your assignment.'],
           ['shield', 'Licensure support', 'Guidance on the license and certifications each state and facility requires.'],
           ['users', 'Referral bonuses', 'Refer a clinician and earn a bonus when they start their first assignment.', 'referral.html', 'Refer a friend'],
-          ['message', 'A person to call', 'One recruiter for the whole assignment, and an answer within one business day.'],
+          ['message', 'A person to call', 'One recruiter for the whole assignment, and an answer as soon as possible.'],
         ],
       }),
       note('The benefits above are written as general statements. Replace them with the actual Mutex benefits list (coverage, retirement plan, reimbursements) before launch.'),
@@ -490,7 +490,7 @@ module.exports = (L, MX) => {
         eyebrow: 'What happens next', title: 'No pressure, no spam',
         paras: ['Joining the network is not an application. It simply puts a real person on the lookout for you.'],
         checklist: [
-          ['A recruiter calls within one business day', 'A short conversation about what you are looking for.'],
+          ['A recruiter calls as soon as possible', 'A short conversation about what you are looking for.'],
           ['You see roles that fit', 'With the pay shown, before anything is submitted.'],
           ['You decide what happens next', 'We never submit your profile without your say-so.'],
         ],

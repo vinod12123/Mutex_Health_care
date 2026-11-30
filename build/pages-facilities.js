@@ -5,17 +5,17 @@ const SPEC = require('./specialties');
 module.exports = (L, MX) => {
   const { hero, listCard, cards, steps, split, faq, cta, note, btn, raw, icon, attr } = L;
   const request = (id) => 'contact.html' + (id ? `?need=${id}` : '') + '#request';
-  const facCta = (title = 'Tell us what you need. <em>Hear back in a day.</em>', id = '') => cta({
+  const facCta = (title = 'Tell us what you need. <em>Hear back from a specialist.</em>', id = '') => cta({
     eyebrow: 'Request staff',
     title,
-    text: 'Share the roles, the headcount and the dates. A staffing specialist replies within one business day.',
+    text: 'Share the roles, the headcount and the dates. A staffing specialist replies as soon as possible.',
     ctas: [btn('Request staff', request(id)), btn('Talk to us', 'contact.html', 'outline-light')],
   });
   const howWeWork = steps({
     eyebrow: 'How we work', title: 'From request to first shift',
     items: [
       ['Share the need', 'Roles, headcount, dates and must-haves. A minute on the form, or a call if you prefer.'],
-      ['Review the shortlist', 'Mutex Match ranks the pool. A recruiter vets it and sends credentialed profiles.'],
+      ['Review the shortlist', 'A recruiter searches our network, vets the candidates and sends credentialed profiles.'],
       ['Interview and confirm', 'Speak with the clinicians you like. We lock in the offer, the start date and every compliance item.'],
       ['Stay covered', 'One lead for extensions, replacements and reporting, for as long as the assignment runs.'],
     ],
@@ -36,7 +36,7 @@ module.exports = (L, MX) => {
       'Credentialed candidates to review, usually within days of a request',
       'Licenses and certifications verified at the source',
       'One account lead for the whole assignment',
-      'A reply to every request within one business day',
+      'A reply to every request as soon as possible',
     ];
     return raw(`
     <div class="split top staff-intro">
@@ -274,13 +274,13 @@ module.exports = (L, MX) => {
   pages.push({
     file: 'mutex-match.html', nav: 'match',
     title: 'Mutex Match',
-    desc: 'Mutex Match is our matching technology: software ranks openings against available clinicians, and a recruiter makes every final call.',
+    desc: 'Mutex Match is our recruiter-led matching process: a recruiter matches each opening on license, unit experience, availability and preferences.',
     blocks: [
       hero({
         crumbs: [['Mutex Match']],
-        eyebrow: 'Our technology',
-        title: 'Software narrows the field. <em>People make the call.</em>',
-        lead: 'Mutex Match ranks every opening against every available clinician on the things that predict a good placement. A recruiter reviews every match before anyone is contacted.',
+        eyebrow: 'Our process',
+        title: 'Matched by recruiters. <em>People make the call.</em>',
+        lead: 'Mutex Match is how our recruiters work: they match each opening with clinicians on the things that matter for a good placement, and talk to each clinician before anything is submitted.',
         ctas: [btn('Request staff', request()), btn('Find my match', 'jobs.html', 'ghost')],
         side: listCard('What it never does', [
           'Submit a clinician without their say-so',
@@ -290,7 +290,7 @@ module.exports = (L, MX) => {
         ]),
       }),
       cards({
-        eyebrow: 'What it weighs', title: 'The four things that predict a good fit',
+        eyebrow: 'What it weighs', title: 'Four things recruiters look at',
         items: [
           ['shield', 'License and location', 'Where a clinician can practice today, and where they could with a little notice.'],
           ['activity', 'Unit experience', 'Recent, relevant experience in the unit, modality or setting the role needs.'],
@@ -302,21 +302,20 @@ module.exports = (L, MX) => {
         eyebrow: 'How a match happens', title: 'Four steps, one accountable recruiter',
         items: [
           ['A need comes in', 'A facility request or a clinician search, with the details that matter.'],
-          ['The pool is ranked', 'Mutex Match scores the fit on license, experience, availability and preferences.'],
-          ['A recruiter reviews', 'A person checks the shortlist, talks to the clinician and confirms interest.'],
+          ['A recruiter searches', 'They look for clinicians whose license, experience, availability and preferences suit the role.'],
+          ['The recruiter checks', 'They vet the shortlist, talk to each clinician and confirm interest.'],
           ['You decide', 'Facilities choose who to interview. Clinicians choose what to accept.'],
         ],
       }),
       cards({
-        eyebrow: 'Why it matters', title: 'Faster, without cutting corners',
+        eyebrow: 'Why it matters', title: 'Careful, without the runaround',
         items: [
-          ['zap', 'Less waiting', 'Recruiters start from a ranked shortlist instead of a blank search.'],
-          ['users', 'Better conversations', 'Time saved on sorting is spent on the part that needs a human.'],
-          ['search', 'Nothing overlooked', 'Every available clinician is considered for every role, every time.'],
+          ['zap', 'One point of contact', 'The same recruiter takes the request, builds the shortlist and follows it through.'],
+          ['users', 'Better conversations', 'A person asks about the unit, the schedule and the goals on both sides.'],
+          ['search', 'Checked by a person', 'Every profile is reviewed by a recruiter before you see it.'],
         ],
       }),
-      note('This page describes Mutex Match as drafted for the site. Confirm the product name and what the technology actually does before launch.'),
-      facCta('See who Mutex Match <em>would shortlist for you.</em>'),
+      facCta('See who our recruiters <em>would shortlist for you.</em>'),
     ],
   });
 

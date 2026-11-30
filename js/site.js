@@ -81,9 +81,9 @@
     { label: 'Staffing Services', href: 'employers', keys: ['employers', 'match'], cols: [
       { title: 'For facilities', items: [
         ['Staffing services overview', 'employers', 'Credentialed clinicians, usually within days'],
-        ['Request staff', 'contact#request', 'Hear back within one business day'],
+        ['Request staff', 'contact#request', 'Hear back as soon as possible'],
         ['How we work', 'employers#process', 'From request to first shift'],
-        ['Mutex Match', 'mutex-match', 'How we rank and vet candidates'],
+        ['Mutex Match', 'mutex-match', 'How recruiters match and vet candidates'],
       ] },
       { title: 'The pillars of staffing', items: pillars.slice(0, 4) },
       { title: '&nbsp;', items: pillars.slice(4) },
@@ -383,6 +383,24 @@
   };
   MX.sendFailed = `We could not send this just now. Please call ${SITE.phone} or email ${SITE.email} and we will take it from there.`;
 
+  /* Under that message: a button that opens the visitor's own email app with their answers filled in.
+     Files cannot be attached this way, so it asks the visitor to attach them. */
+  MX.emailInstead = (name, data) => {
+    const lines = [];
+    let file = false;
+    for (const [k, v] of data.entries()) {
+      if (k.startsWith('_')) continue;
+      if (v instanceof File) { if (v.size) file = true; continue; }
+      if (String(v).trim()) lines.push(`${k}: ${String(v).trim().slice(0, 600)}`);
+    }
+    if (file) lines.push('', 'Please attach your résumé to this email.');
+    const a = document.createElement('a');
+    a.className = 'btn btn-dark email-instead';
+    a.href = `mailto:${SITE.email}?subject=${encodeURIComponent('Website: ' + name.replace(/-/g, ' '))}&body=${encodeURIComponent(lines.join('\r\n').slice(0, 1500))}`;
+    a.textContent = 'Email us your answers instead';
+    return a;
+  };
+
   /* The first thing wrong with a form, as a sentence a person can act on */
   function firstProblem(form) {
     for (const field of form.querySelectorAll('input, select, textarea')) {
@@ -422,6 +440,7 @@
           return problem.field.focus();
         }
         if (note) note.remove();
+        $$('.email-instead', form).forEach((a) => a.remove());
         const data = new FormData(form);
         const first = (data.get('first') || '').toString().trim();
         const button = form.querySelector('button[type="submit"]'), label = button.innerHTML;
@@ -433,10 +452,10 @@
           note.className = 'error-msg form-error';
           note.setAttribute('role', 'alert');
           note.textContent = MX.sendFailed;
-          return button.before(note);
+          return button.before(note, MX.emailInstead(form.dataset.formName || 'contact', data));
         }
         const title = (form.dataset.title || 'Thanks, we have it.').replace('{first}', MX.esc(first));
-        form.outerHTML = MX.successHTML(title, form.dataset.msg || 'We will be in touch within one business day.');
+        form.outerHTML = MX.successHTML(title, form.dataset.msg || 'We will be in touch as soon as possible.');
       });
     });
   }
@@ -537,7 +556,7 @@
       const when = await options([
         { label: 'As soon as possible', value: 'asap' }, { label: 'In 2–4 weeks', value: 'weeks' }, { label: 'Planning ahead', value: 'planning' },
       ]);
-      await say(`Got it: <b>${need.name}</b>. The request form takes about a minute, and a staffing specialist replies within one business day.`);
+      await say(`Got it: <b>${need.name}</b>. The request form takes about a minute, and a staffing specialist replies as soon as possible.`);
       const next = await options([{ label: 'Open the request form', value: 'go' }, { label: 'Start over', value: 'restart' }]);
       if (next === 'go') location.href = `contact?need=${need.id}&when=${when}#request`;
       else start();

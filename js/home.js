@@ -149,7 +149,7 @@
       open = open.filter((x) => x !== i);
       stats();
       $('#cbLog').textContent = open.length
-        ? `Matched ${name} to ${DAYS[i % 7]} ${SHIFTS[Math.floor(i / 7)].toLowerCase()}, ${fit}% fit.`
+        ? `Matched ${name} to ${DAYS[i % 7]} ${SHIFTS[Math.floor(i / 7)].toLowerCase()}.`
         : 'Every shift covered. That is the week we work toward.';
       if (!open.length) clearInterval(timer);
     }
@@ -177,7 +177,7 @@
       $$('.chip', roles).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
       $('#slTitle').textContent = d.ask;
       $('#slList').innerHTML = d.people.map(([ini, name, line, fit]) => `
-        <div class="cand"><span class="avatar">${ini}</span><div><b>${name}</b><small>${line}</small><div class="bar"><i data-w="${fit}"></i></div></div><span class="fit">${fit}%</span></div>`).join('');
+        <div class="cand"><span class="avatar">${ini}</span><div><b>${name}</b><small>${line}</small></div></div>`).join('');
       $('#slGo').href = `contact?need=${d.need}#request`;
       $$('.bar i', $('#slList')).forEach((b, k) => setTimeout(() => { b.style.width = b.dataset.w + '%'; }, 120 + k * 160));
     }
@@ -286,7 +286,7 @@
     ],
     facility: [
       ['Share the need', 'Roles, headcount, dates and must-haves. The request form takes about a minute, or call us and we will take it down.'],
-      ['Review matched candidates', 'Mutex Match ranks the pool and a recruiter vets the shortlist. You see credentialed profiles, usually within days.'],
+      ['Review matched candidates', 'A recruiter searches our network and vets the shortlist. You see credentialed profiles, usually within days.'],
       ['Interview and confirm', 'Talk to the clinicians you like. We lock in the offer, the start date and every compliance item.'],
       ['Stay covered', 'One account lead for extensions, replacements and reporting, with expiry dates tracked for the whole assignment.'],
     ],

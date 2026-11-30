@@ -188,7 +188,7 @@ module.exports = (L) => {
         crumbs: [['FAQs']],
         eyebrow: 'Questions, answered',
         title: 'Frequently asked <em>questions.</em>',
-        lead: 'Straight answers for clinicians and for facilities. If yours is not here, ask us and you will hear back within one business day.',
+        lead: 'Straight answers for clinicians and for facilities. If yours is not here, ask us and you will hear back as soon as possible.',
         ctas: [btn('Contact us', 'contact.html'), btn('Search jobs', 'jobs.html', 'ghost')],
       }),
       faq({
@@ -197,7 +197,7 @@ module.exports = (L) => {
         items: [
           ['What kinds of jobs do you fill?', 'Travel contracts, local contracts, per diem shifts and permanent positions, across nursing, allied health, therapy, imaging, pharmacy, behavioral health, schools and healthcare IT.'],
           ['Do you show pay on every job?', 'Yes. Every posting shows the hourly rate and an estimated weekly gross, or the salary for permanent roles. Your recruiter walks through the full package before you accept anything.'],
-          ['How do I apply?', 'Find a job you like, choose Apply and fill in a two-minute form. A recruiter reaches out within one business day. If you are not ready to pick a job, join the talent network instead.'],
+          ['How do I apply?', 'Find a job you like, choose Apply and fill in a two-minute form. A recruiter reaches out as soon as possible. If you are not ready to pick a job, join the talent network instead.'],
           ['How much experience do I need?', 'Most contract roles ask for one to two years of recent experience in the specialty. Permanent roles and some school positions are open to newer clinicians.'],
           ['How does credentialing work?', 'We verify licenses and certifications at the source, collect health and background requirements once, and track every expiry date for the length of your assignment.'],
           ['Will my profile be sent anywhere without my permission?', 'No. We never submit you to a facility without your say-so.'],
@@ -208,7 +208,7 @@ module.exports = (L) => {
         id: 'facilities', more: false, eyebrow: 'For facilities', title: 'Requesting and managing staff',
         intro: 'How requests, shortlists and compliance work.',
         items: [
-          ['How does a facility request staff?', 'Use the request form to tell us the roles, headcount and timing, or call us. A staffing specialist replies within one business day.'],
+          ['How does a facility request staff?', 'Use the request form to tell us the roles, headcount and timing, or call us. A staffing specialist replies as soon as possible.'],
           ['How quickly will we see candidates?', 'It depends on the role and location, but you can usually expect credentialed candidates to review within days.'],
           ['Which types of cover do you offer?', 'Travel contracts, local contracts, per diem cover and permanent placement, under one agreement.'],
           ['What do you verify before a clinician starts?', 'Licenses and certifications at the source, health records, background checks and references, to your standards and those of your accrediting body.'],
@@ -220,12 +220,12 @@ module.exports = (L) => {
         intro: 'The short version.',
         items: [
           ['Who is Mutex Healthcare Staffing?', 'We are a healthcare staffing agency that places clinicians with facilities across all 50 states. Our name says how we work: one opening, one right clinician, one recruiter accountable for the match.'],
-          ['How do I reach a person?', 'Call or email us using the details on the contact page. You will hear back within one business day.'],
+          ['How do I reach a person?', 'Call or email us using the details on the contact page. You will hear back as soon as possible.'],
         ],
       }),
       cta({
         title: 'Still have <em>a question?</em>',
-        text: 'Ask us directly. You will hear back from a real person within one business day.',
+        text: 'Ask us directly. You will hear back from a real person as soon as possible.',
         ctas: [btn('Contact us', 'contact.html'), btn('Search jobs', 'jobs.html', 'outline-light')],
       }),
     ],
@@ -235,13 +235,13 @@ module.exports = (L) => {
   pages.push({
     file: 'contact.html', nav: 'about',
     title: 'Contact Us and Request Staff',
-    desc: 'Request staff or contact Mutex Healthcare Staffing in Frisco, Texas. Staffing requests and questions about a job or a contract are answered within one business day.',
+    desc: 'Request staff or contact Mutex Healthcare Staffing in Frisco, Texas. Staffing requests and questions about a job or a contract are answered as soon as possible.',
     blocks: [
       hero({
         crumbs: [['Contact']],
         eyebrow: 'Contact and request staff',
         title: 'Talk to <em>a person.</em>',
-        lead: 'Need clinicians? Send a staffing request in three short steps. Questions about a job or a contract? Send a note below. Either way, the right person replies within one business day.',
+        lead: 'Need clinicians? Send a staffing request in three short steps. Questions about a job or a contract? Send a note below. Either way, the right person replies as soon as possible.',
         ctas: [btn('Request staff', '#request'), btn('Ask a question', '#message', 'ghost')],
       }),
       raw(`
@@ -249,7 +249,7 @@ module.exports = (L) => {
       <div data-reveal>
         <p class="eyebrow">Request staff</p>
         <h2>Tell us what you need.</h2>
-        <p class="lead" style="margin-top:16px">Three short steps: the roles, where and when, and who we should reply to. A staffing specialist replies within one business day, usually with available clinicians to review.</p>
+        <p class="lead" style="margin-top:16px">Three short steps: the roles, where and when, and who we should reply to. A staffing specialist replies as soon as possible, usually with available clinicians to review.</p>
         ${contactList()}
       </div>
       ${L.requestForm()}

@@ -1201,3 +1201,13 @@ h1 em, h2 em, h2 .accent { font-style: normal; color: inherit; }
 .request-cta p { color: #c8d7f0; margin-top: 12px; }
 .request-cta .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .45); }
 .request-cta .btn-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .1); }
+
+/* Shown when a form could not be sent */
+.email-instead { margin-top: 12px; }
+.request .email-instead { margin-bottom: 14px; }
+.email-instead { white-space: normal; max-width: 100%; text-align: center; }
+@media (max-width: 360px) {
+  .topbar-items { display: none; }
+  .request-nav { flex-wrap: wrap; }
+  .request-nav .btn { padding-inline: 18px; }
+}

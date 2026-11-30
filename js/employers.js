@@ -17,8 +17,7 @@
   candList.innerHTML = CANDS.map(([i, n, s, f]) => `
     <div class="cand">
       <span class="avatar">${i}</span>
-      <div><b>${n}</b><small>${s}</small><div class="bar"><i data-w="${f}"></i></div></div>
-      <span class="fit">${f}%</span>
+      <div><b>${n}</b><small>${s}</small></div>
     </div>`).join('');
   const fillBars = () => $$('.bar i', candList).forEach((b, i) => setTimeout(() => { b.style.width = b.dataset.w + '%'; }, 250 + i * 180));
   if ('IntersectionObserver' in window) {

@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=ea04d445">
+  <link rel="stylesheet" href="css/styles.css?v=77ed9a42">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="about">
@@ -146,7 +146,7 @@
         <div class="card-grid cols-3">
           <div class="promise" data-reveal><h3><span data-jobs-total></span> open jobs</h3><p>Across travel, local, per diem and permanent roles, every one with pay shown.</p></div>
           <div class="promise" data-reveal style="--d:80ms"><h3>All 50 states</h3><p>From level I trauma centers to critical access hospitals and school districts.</p></div>
-          <div class="promise" data-reveal style="--d:160ms"><h3>One business day</h3><p>The longest you will wait to hear back from a real person on our team.</p></div>
+          <div class="promise" data-reveal style="--d:160ms"><h3>A real person</h3><p>Someone on our team reads every message and replies as soon as possible.</p></div>
         </div>
       </div>
     </section>
@@ -216,7 +216,7 @@
         <div data-reveal>
           <p class="eyebrow">Contact</p>
           <h2 id="contactTitle">Talk to a person.</h2>
-          <p class="lead" id="contactLead" style="margin-top:16px">Questions about a job, a contract or a staffing request? Send a note and the right person will reply within one business day.</p>
+          <p class="lead" id="contactLead" style="margin-top:16px">Questions about a job, a contract or a staffing request? Send a note and the right person will reply as soon as possible.</p>
           <div class="contact-list">
             <a href="#" data-phone-link><span class="ico"><i data-icon="phone"></i></span><span><span data-site-phone></span><small data-site-hours></small></span></a>
             <a href="#" data-email-link><span class="ico"><i data-icon="mail"></i></span><span><span data-site-email></span><small>We read everything that lands here</small></span></a>
@@ -225,7 +225,7 @@
         </div>
 
         <div class="panel" data-reveal>
-          <form data-demo-form data-form-name="contact" data-title="Thanks, {first}. We have it." data-msg="The right person on our team will reply within one business day.">
+          <form data-demo-form data-form-name="contact" data-title="Thanks, {first}. We have it." data-msg="The right person on our team will reply as soon as possible.">
             <div class="form-grid">
               <label class="field"><span>First name</span><input class="input" name="first" required autocomplete="given-name"></label>
               <label class="field"><span>Last name</span><input class="input" name="last" required autocomplete="family-name"></label>
@@ -253,7 +253,7 @@
   <script src="js/data.js?v=2eb05fce"></script>
   <script src="js/photo-versions.js?v=bb4f20df"></script>
   <script src="js/logo.js?v=df3a734d"></script>
-  <script src="js/site.js?v=909de4a6"></script>
+  <script src="js/site.js?v=5f7b96f4"></script>
   <script>
     (function () {
       const MX = window.MX, $ = MX.$;
@@ -266,7 +266,7 @@
         $('#contactTitle').textContent = isRef ? 'Refer a clinician.' : 'Talk to a person.';
         $('#contactLead').textContent = isRef
           ? 'Tell us who you would vouch for. We will reach out to them, and you earn a referral bonus when they start their first assignment.'
-          : 'Questions about a job, a contract or a staffing request? Send a note and the right person will reply within one business day.';
+          : 'Questions about a job, a contract or a staffing request? Send a note and the right person will reply as soon as possible.';
       };
       if (new URLSearchParams(location.search).get('topic') === 'referral') topic.value = 'referral';
       topic.addEventListener('change', sync);

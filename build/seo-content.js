@@ -7,7 +7,7 @@ const B = ' | Mutex Healthcare';
 const META = {
   'index.html': ['Healthcare Staffing & Travel Nurse Jobs' + B, 'Mutex Healthcare Staffing places nurses, therapists and allied health professionals with hospitals, clinics and schools nationwide. One recruiter throughout.'],
   'about.html': ['About Our Healthcare Staffing Agency' + B, 'Mutex Healthcare Staffing, in Frisco, Texas, matches one opening with one right clinician and one accountable recruiter. Learn what we value and how we work.'],
-  'employers.html': ['Healthcare Staffing Services' + B, 'Credentialed nurses, therapists and allied health professionals for hospitals, clinics and schools. Request staff and hear back within one business day.'],
+  'employers.html': ['Healthcare Staffing Services' + B, 'Credentialed nurses, therapists and allied health professionals for hospitals, clinics and schools. Request staff and hear back as soon as possible.'],
   'jobs.html': ['Search Healthcare Jobs' + B, ''],
   'job-seekers.html': ['Travel, Per Diem & Permanent Jobs' + B, ''],
   'travel-nursing.html': ['Travel Nursing Jobs & Contracts' + B, ''],
@@ -26,14 +26,14 @@ const META = {
   'contract-therapy.html': ['Contract Therapy & Rehab Management' + B, ''],
   'credentialing-compliance.html': ['Healthcare Credentialing Services' + B, ''],
   'rural-critical-access.html': ['Rural & Critical Access Staffing' + B, ''],
-  'mutex-match.html': ['Mutex Match: Clinician Matching' + B, ''],
+  'mutex-match.html': ['Mutex Match: Recruiter-Led Matching' + B, ''],
   'careers.html': ['Recruiter & Staffing Careers' + B, 'Join the team behind the match. Mutex Healthcare Staffing is glad to meet recruiters, credentialing specialists and account managers.'],
   'blog.html': ['Travel Nursing Pay & Licensing Blog' + B, ''],
   'blog-compact-nursing-license.html': ['Compact Nursing License: How It Works' + B, ''],
   'blog-first-travel-assignment.html': ['First Travel Nurse Assignment Checklist' + B, 'A first travel nursing assignment checklist: what to settle before you accept, what goes in your document folder and what to ask on day one.'],
   'blog-reading-a-pay-package.html': ['How to Read a Travel Nurse Pay Package' + B, ''],
   'faqs.html': ['Healthcare Staffing FAQs' + B, 'Answers about healthcare staffing with Mutex: how to apply, how pay is shown, how credentialing works and how facilities request staff.'],
-  'contact.html': ['Contact Us & Request Healthcare Staff' + B, 'Request healthcare staff or contact Mutex Healthcare Staffing in Frisco, Texas. Every request and question is answered within one business day.'],
+  'contact.html': ['Contact Us & Request Healthcare Staff' + B, 'Request healthcare staff or contact Mutex Healthcare Staffing in Frisco, Texas. Every request and question is answered as soon as possible.'],
   'privacy.html': ['Privacy Policy' + B, 'How Mutex Healthcare Staffing collects, uses, shares and protects the personal information of clinicians, facilities and website visitors.'],
   'specialty-nursing.html': ['Nursing Jobs: ICU, ER, Med-Surg, L&D' + B, ''],
   'specialty-allied-health.html': ['Allied Health Jobs: Lab, RT, Surgical' + B, ''],
@@ -75,6 +75,6 @@ const list = (a) => (a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.le
 const staffingFaq = (name, roles, units) => [
   [`Which ${name} roles can Mutex staff?`, `We place these roles: ${list(roles)}.`],
   [`Which ${name} settings or units do you cover?`, `We cover: ${units.join('; ')}. Tell us the unit or service line and we screen for it before you see a profile.`],
-  [`How quickly can we review ${name} candidates?`, 'It depends on the role and location, but you can usually expect credentialed candidates to review within days. Every request gets a reply within one business day.'],
+  [`How quickly can we review ${name} candidates?`, 'It depends on the role and location, but you can usually expect credentialed candidates to review within days. Every request gets a reply as soon as possible.'],
 ];
 module.exports = { META, FAQ, staffingFaq };

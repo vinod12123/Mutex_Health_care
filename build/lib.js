@@ -246,7 +246,7 @@ const FORMS = {
   apply: {
     name: 'talent-network',
     title: 'You’re in the network, {first}.',
-    msg: 'A recruiter will call within one business day to learn what you are looking for. No commitment, no pressure.',
+    msg: 'A recruiter will call as soon as possible to learn what you are looking for. No commitment, no pressure.',
     button: 'Join the talent network',
     fields: [
       field('First name', input('first', 'text', 'required autocomplete="given-name"')),
@@ -279,7 +279,7 @@ const FORMS = {
   contact: {
     name: 'contact',
     title: 'Thanks, {first}. We have it.',
-    msg: 'The right person on our team will reply within one business day.',
+    msg: 'The right person on our team will reply as soon as possible.',
     button: 'Send message',
     fields: [
       field('First name', input('first', 'text', 'required autocomplete="given-name"')),

@@ -31,7 +31,7 @@
   $('[data-dec]').addEventListener('click', () => { req.count = Math.max(1, req.count - 1); countOut.textContent = req.count; });
 
   const card = $('#requestCard');
-  const err = (m) => { $('#reqError').textContent = m; };
+  const err = (m) => { $('#reqError').textContent = m; $$('.email-instead', card).forEach((a) => a.remove()); };
   let step = 1;
   function show(n) {
     step = n;
@@ -71,7 +71,7 @@
     const next = $('#reqNext'), nextLabel = next.innerHTML;
     next.disabled = true; next.textContent = 'Sending…';
     const sent = await MX.sendForm('staff-request', data);
-    if (!sent) { next.disabled = false; next.innerHTML = nextLabel; return err(MX.sendFailed); }
+    if (!sent) { next.disabled = false; next.innerHTML = nextLabel; err(MX.sendFailed); $('#reqError').after(MX.emailInstead('staff-request', data)); return; }
     const first = MX.esc($('#reqName').value.trim().split(/\s+/)[0]);
     const summary = `
       <div class="summary">
@@ -82,7 +82,7 @@
         <div><span>Type of cover</span><b>${MX.esc($('#reqType').value)}</b></div>
         <div><span>Reply to</span><b>${MX.esc($('#reqEmail').value.trim())}</b></div>
       </div>`;
-    card.innerHTML = MX.successHTML(`Request received, ${first}.`, 'A staffing specialist will reply within one business day with next steps and a first look at available clinicians.', summary);
+    card.innerHTML = MX.successHTML(`Request received, ${first}.`, 'A staffing specialist will reply as soon as possible with next steps and a first look at available clinicians.', summary);
     card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
   show(1);

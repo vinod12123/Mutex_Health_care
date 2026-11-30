@@ -126,7 +126,7 @@ There are six forms:
 
 **Forms are emailed through the company's Microsoft 365 mailbox by our own Vercel Function**, `api/send-form.js`. There is no third-party form service and no npm package. The browser sends each submission as JSON (form name, page, fields, and a résumé as base64) to `/api/send-form`. The function checks it, drops spam (the hidden `_gotcha` field), and sends one email per submission with Microsoft Graph, "as" the company mailbox. The email's subject names the form and the person, Reply goes to the person who filled in the form, and a résumé (PDF or Word, up to 3 MB) is attached. Only this site's own pages can use the function: requests without the site's own `Origin` header are refused, each visitor address may send at most 5 submissions per 10 minutes (answered with 429 after that), and an attachment must really be a PDF or Word file (its first bytes are checked, not only its name). The per-visitor limit lives in the function's memory, so it is best effort; for a hard limit add a rate-limit rule in Vercel (step 8 below).
 
-Until the settings below are added in Vercel, the function answers "not configured" and visitors see the phone number and email instead of a false "sent". So the site is safe to deploy before the setup is finished.
+Until the settings below are added in Vercel, the function answers "not configured" and visitors see the phone number and email instead of a false "sent". Below that message a button opens the visitor's own email app with their answers filled in (files are not attached). So the site is safe to deploy before the setup is finished.
 
 ### One-time setup (Microsoft 365 admin + Vercel)
 

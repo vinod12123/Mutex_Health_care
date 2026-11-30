@@ -224,7 +224,7 @@
         <p class="eyebrow">Apply in two minutes</p>
         <h2>${j.title}</h2>
         <p class="muted" style="margin-bottom:22px">${j.city}, ${MX.stateName(j.state)} · ${payLine}</p>
-        <form data-demo-form data-form-name="job-application" data-title="You’re in the queue, {first}." data-msg="A Mutex recruiter will reach out within one business day about the ${j.title} role in ${j.city}. Keep an eye on your phone.">
+        <form data-demo-form data-form-name="job-application" data-title="You’re in the queue, {first}." data-msg="A Mutex recruiter will reach out as soon as possible about the ${j.title} role in ${j.city}. Keep an eye on your phone.">
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="job" value="${j.id}"><input type="hidden" name="job-title" value="${j.title}"><input type="hidden" name="job-location" value="${j.city}, ${j.state}">
           <div class="form-grid">
             <label class="field"><span>First name</span><input class="input" name="first" required autocomplete="given-name"></label>
