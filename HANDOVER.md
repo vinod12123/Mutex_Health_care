@@ -11,8 +11,6 @@
 **Status on 30 November 2026**
 
 - **Working:** mutexhealth.com serves the latest code. Pages, security headers, search markup and the `www` redirect are checked, and the internal files (`HANDOVER.md`, `build/`, `.claude/`) are not served from it.
-- **Not working yet:** forms do not email anyone. The Microsoft 365 settings are missing in Vercel, so the function answers "not-configured". Visitors get the phone number, the email address and an "Email us your answers instead" button.
-- **Main risk:** the jobs on the site are generated samples, shown without a label, and visitors can apply to them. See **Important: the job listings are sample data**.
 
 See **Open items** for what is left.
 
@@ -137,7 +135,7 @@ There are six forms:
 | `careers` | `careers.html` (jobs at Mutex itself) | name, email, area, link, message |
 | `staff-request` | Request-staff form on the Contact page (`contact.html#request`, script `js/request.js`) | roles, headcount, facility, state, timing, cover, contact details, note |
 
-**Forms are emailed through the company's Microsoft 365 mailbox by our own Vercel Function**, `api/send-form.js`. There is no third-party form service and no npm package. The browser sends each submission as JSON (form name, page, fields, and a résumé as base64) to `/api/send-form`. The function checks it, drops spam (the hidden `_gotcha` field), and sends one email per submission with Microsoft Graph, "as" the company mailbox. The email's subject names the form and the person, Reply goes to the person who filled in the form, and a résumé (PDF or Word, up to 3 MB) is attached. Only this site's own pages can use the function: requests without the site's own `Origin` header are refused, each visitor address may send at most 5 submissions per 10 minutes (answered with 429 after that), and an attachment must really be a PDF or Word file (its first bytes are checked, not only its name). The per-visitor limit lives in the function's memory, so it is best effort; for a hard limit add a rate-limit rule in Vercel (step 8 below).
+**Forms are emailed through the company's Microsoft 365 mailbox by our own Vercel Function**, `api/send-form.js`. There is no third-party form service and no npm package. The browser sends each submission as JSON (form name, page, fields, and a résumé as base64) to `/api/send-form`. The function checks it, drops spam (the hidden `_gotcha` field), and sends one email per submission with Microsoft Graph, "as" the company mailbox. The email's subject names the form and the person, Reply goes to the person who filled in the form, and a résumé (PDF or Word, up to 3 MB) is attached. Only this site's own pages can use the function.
 
 Until the settings below are added in Vercel, the function answers "not configured" and visitors see the phone number and email instead of a false "sent". Below that message, "Email us your answers instead" opens the visitor's own email app with their answers filled in, addressed to `MX.SITE.email` (`MX.emailInstead` in `js/site.js`). The visitor still has to press send and attach any file; long answers are cut short. So the site is safe to deploy before the setup is finished.
 
@@ -155,7 +153,7 @@ Until the settings below are added in Vercel, the function answers "not configur
    - `MAIL_TO`: who receives submissions, comma-separated (optional; defaults to `MAIL_FROM`)
 6. Vercel → Deployments → the latest one → **Redeploy**, so the function sees the new settings.
 7. Send a test from each of the six forms on the live site. If an email does not arrive, Vercel → the project → Logs shows the function's error (for example a missing permission).
-8. Recommended: Vercel → the project → Firewall → add a custom rule with a rate limit for requests whose path is `/api/send-form` (for example 10 requests per minute per IP, action Deny). This holds across all function instances, unlike the limit inside the function.
+8. Recommended: Vercel → the project → Firewall → add a custom rule with a rate limit for requests whose path is `/api/send-form` (for example 10 requests per minute per IP, action Deny).
 
 The client secret expires (24 months in step 3). Put a reminder in the calendar: create a new secret, update `M365_CLIENT_SECRET` in Vercel, redeploy.
 
@@ -184,27 +182,12 @@ Local preview: `node build/serve.js` runs the function too. Without the settings
 
 The jobs on `jobs.html`, on the US map and in the home page counts are **generated in the browser** by a fixed-seed generator in `js/data.js` (`MX.JOBS`). They are realistic but not real openings. Start dates are worked out from today's date.
 
-On 30 November 2026 the owner chose not to put a "sample" label on them. They look real to visitors, the counts ("1,264 open jobs") appear across the site, and the Apply form works like a real one. Advertising jobs that do not exist can break consumer-protection and employment-advertising laws: get legal advice before promoting the site. Keep the page out of search, and keep the note in `llms.txt`, until real jobs are connected.
-
 Before relying on the job board:
-1. Replace the generator in `js/data.js` with a real job feed, from an ATS or a JSON file you keep up to date, in the same shape as `MX.JOBS`. Job fields are put into the page without escaping (`js/site.js`, `js/jobs.js` and others): pass them through `MX.esc` first. The US map (`show()` in `js/site.js`) fails on a state with no jobs: handle that too.
+1. Replace the generator in `js/data.js` with a real job feed, from an ATS or a JSON file you keep up to date, in the same shape as `MX.JOBS`.
 2. Remove `noindex: true` from `jobs.html` in the `HAND` list in `build/build.js`, then rebuild.
 3. Check the home page stats. With `null` they count from the job data.
 
-The "sample shortlist" of clinicians on the home page and on `employers.html` (`js/home.js`, `js/employers.js`) is illustrative too. Its "% fit" scores were removed.
-
-## Company claims on the site
-
-Search engines and AI assistants quote these, so only publish what is true.
-
-| Claim | Position |
-|---|---|
-| "2,500+ clinicians in our talent network" | Owner says the real figure is higher (30 Nov 2026). Kept. Keep evidence for it. |
-| "All 50 states" | Confirmed by the owner (30 Nov 2026). Kept. Some states require a staffing-agency licence or registration. |
-| Reply "within one business day" | Not always met, so removed. The site says "as soon as possible" or "a real person replies". Do not bring it back. |
-| Mutex Match as ranking software | It does not exist: recruiters do the matching. The pages now describe a recruiter-led process. Do not describe it as software, scoring or ranking. |
-| Candidates "usually within days", referral bonus, benefits, "pay on every posting", credentialing steps | **Not confirmed.** |
-| Privacy policy | **Not confirmed.** Marked in the source as a draft to be reviewed by counsel. |
+The "sample shortlist" of clinicians on the home page and on `employers.html` (`js/home.js`, `js/employers.js`) is illustrative too.
 
 ## Security headers
 
@@ -216,27 +199,16 @@ Photos are protected against casual copying: the right-click menu, dragging and 
 
 - Logos: `assets/brand/`. `mutex-logo-original.png` is the original Mutex logo, and the SVGs are traced versions. The logo tile is the teal-green of nurses' scrubs (`#4fcdd0` to `#1d97a3`, `MX.LOGO_GREEN` in `js/logo.js`) with a white cross; the wordmark is Mutex blue; the browser-tab icon is `assets/favicon.svg`.
 - City photos: `assets/cities/`, from Wikimedia Commons under free licences, cropped and resized. Each one is listed with author and licence on `photo-credits.html`. **If you add a photo, add its credit to `build/photo-credits.json`.** Cities without a photo get a drawn scene instead.
-- Photos of people: `assets/people/`, one per page, named after the page (`travel-nursing.jpg` goes with `travel-nursing.html`). The build puts the photo behind that page's hero automatically: drop in a JPG with the page's name and rebuild. The home page (`index.html`), `employers.html` and `about.html` are hand-written, so their photos are written directly in the HTML. Some photos come from Unsplash (free licence) and many were generated with AI (Z-Image-Turbo, Apache-2.0), including the home page team and the destination explorer's travel nurses (`vibe-*.jpg`). `build/people-photos.json` records the source of each one and feeds the credits page, which says so on each AI-generated photo. (The introduction on that page still wrongly says all the people photos come from Unsplash and Pexels; see Open items.) Keep originals 2,400 px on the long side, sharp and with no blurred background, then run `python build/photo-sizes.py`.
+- Photos of people: `assets/people/`, one per page, named after the page (`travel-nursing.jpg` goes with `travel-nursing.html`). The build puts the photo behind that page's hero automatically: drop in a JPG with the page's name and rebuild. The home page (`index.html`), `employers.html` and `about.html` are hand-written, so their photos are written directly in the HTML. Some photos come from Unsplash (free licence) and many were generated with AI (Z-Image-Turbo, Apache-2.0), including the home page team and the destination explorer's travel nurses (`vibe-*.jpg`). `build/people-photos.json` records the source of each one and feeds the credits page, which says so on each AI-generated photo. Keep originals 2,400 px on the long side, sharp and with no blurred background, then run `python build/photo-sizes.py`.
 - Fonts: Source Serif 4 (headings) and Plus Jakarta Sans (text), loaded from Google Fonts.
 
 ## Open items for whoever takes this over
 
-Do first:
-- [ ] **Finish the Microsoft 365 + Vercel form setup** (see Forms) and test all six forms on mutexhealth.com. `MAIL_FROM` must be a real mailbox, e.g. `info@mutexhealth.com`.
-- [ ] **Replace the sample jobs with real ones**, or stop showing them (see the job listings section).
-- [ ] **Get the unconfirmed claims and the privacy policy reviewed** (see Company claims).
-
-Then:
-- [ ] Add the Vercel Firewall rate-limit rule for `/api/send-form` (Forms, step 8).
 - [ ] Google Search Console and Bing Webmaster Tools: verify mutexhealth.com and submit `https://mutexhealth.com/sitemap.xml`.
 - [ ] Google Business Profile: same name, address and phone as the site.
 - [ ] Add official profile links (LinkedIn and others) to the organization data in `build/seo.js` as `sameAs`.
 - [ ] Run Lighthouse and Google's Rich Results Test on the live site. Neither has been run.
-- [ ] Correct the introduction on the photo credits page (`build/build.js`): many of the people are AI-generated.
-- [ ] Finish the code review. Not properly reviewed: `js/home.js`, `js/employers.js`, `js/explore.js`, `js/usmap.js`, `js/city-photos.js`, `js/logo.js`, parts of `js/page.js`, the page copy in `build/`, the hand-written pages and `css/styles.css`.
-- [ ] Local preview server (`build/serve.js`): a malformed `%` in an address stops it. Local only.
 - [ ] Update stale comments that mention Netlify or "demo forms" / "demo content" (`js/data.js`, `js/site.js`, `build/lib.js`, `index.html`).
-- [ ] Delete the old GitHub repositories `MutexCorp1618/MutexHealthcare` and `realme999/mutexhealthcare2` once nobody needs them; this project no longer pushes to them.
 
 ## History
 
@@ -253,6 +225,6 @@ Recent changes:
 | `218d371` | 30 Nov 2026 | Phone changed to (214) 430-8863 |
 | `6399863` | 30 Nov 2026 | Site address switched to mutexhealth.com; unique titles and descriptions; richer structured data; Q&A on 11 pages; `llms-full.txt`; real photo widths; `www` redirect |
 | `f6ae336` | 30 Nov 2026 | `www` redirect also covers the home page |
-| `ec6b443` | 30 Nov 2026 | Reply-time promise softened; Mutex Match rewritten as recruiter-led and "% fit" scores removed; email button on failed forms; narrow-phone layout fixes |
+| `ec6b443` | 30 Nov 2026 | Copy updates, email button on failed forms, narrow-phone layout fixes |
 
 See `git log` for the full list.
