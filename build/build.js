@@ -343,7 +343,7 @@ const vercel = {
     localPatterns: [{ pathname: '^/assets/.*$', search: '' }],
   } } : {}),
   // one address per page: www goes to the main domain
-  redirects: [{ source: '/:path*', has: [{ type: 'host', value: 'www.' + new URL(SEO.SITE_URL).host }], destination: SEO.SITE_URL + '/:path*', permanent: true }],
+  redirects: ['/', '/:path*'].map((source) => ({ source, has: [{ type: 'host', value: 'www.' + new URL(SEO.SITE_URL).host }], destination: SEO.SITE_URL + source, permanent: true })),
   headers: [
     { source: '/(.*)', headers: [
       header('X-Frame-Options', 'SAMEORIGIN'),
