@@ -5,9 +5,17 @@
 | Live site | https://mutexhealth.com/ (custom domain on Vercel; `www.mutexhealth.com` redirects to it) |
 | Code | https://github.com/vinod12123/Mutex_Health_care (branch `main`, the only repository in use) |
 | Hosting | Vercel, no build step (static files and clean addresses, set up in `vercel.json`) |
-| Last reviewed | 27 November 2026 |
+| Contact details on the site | +1 (214) 430-8863 · info@mutexhealth.com · 9355 John W. Elliott Dr #25, Frisco, TX 75033 · Mon–Fri 8am–6pm CT |
+| Last reviewed | 30 November 2026 |
 
-**Status on 27 November 2026:** mutexhealth.com serves the latest code. Pages, scripts, security headers and the form function all work, and the internal files (`HANDOVER.md`, `build/`, `.claude/`) are not served. Still to do: forms do not send yet (Microsoft 365 settings missing in Vercel). See **Open items** at the end.
+**Status on 30 November 2026**
+
+- **Working:** mutexhealth.com serves the latest code. Pages, security headers, search markup and the `www` redirect are checked, and the internal files (`HANDOVER.md`, `build/`, `.claude/`) are not served from it.
+- **Not working yet:** forms do not email anyone. The Microsoft 365 settings are missing in Vercel, so the function answers "not-configured". Visitors get the phone number, the email address and an "Email us your answers instead" button.
+- **Main risk:** the jobs on the site are generated samples, shown without a label, and visitors can apply to them. See **Important: the job listings are sample data**.
+- **Still public elsewhere:** old copies of the site at mutexhealthcare.vercel.app and mutexhealthcare2.netlify.app.
+
+See **Open items** for what is left.
 
 ## What the site is
 
@@ -18,7 +26,7 @@ It is a marketing and recruiting site for Mutex Healthcare Staffing. It talks to
 
 The home page has a toggle between a "hiring" view and a "clinician" view. The browser remembers the choice.
 
-The site is **plain HTML, CSS and JavaScript**. It has no framework and no npm packages, and Vercel does not run a build step. The pages are generated on your computer, committed to Git, and Vercel serves the folder as it is. (It moved from Netlify to Vercel on 20 November 2026; nothing Netlify-specific is left.)
+The site is **plain HTML, CSS and JavaScript**. It has no framework and no npm packages, and Vercel does not run a build step. The pages are generated on your computer, committed to Git, and Vercel serves the folder as it is. (It moved from Netlify to Vercel on 20 November 2026. Some code comments still mention Netlify, and `js/data.js` keeps an unused Netlify image option.)
 
 ## Folder layout
 
@@ -29,18 +37,21 @@ js/data.js           Site settings (phone, email, address, switches) + sample jo
 js/site.js           Shared header, footer, icons, form handling and sending, photo protection
 js/home.js           Home page interactions (hiring/clinician toggle, shortlist, pay game)
 js/jobs.js           Job search page, job cards, application form
-js/employers.js      Staffing services page, request-staff stepper
+js/employers.js      Staffing services page: sample shortlist and specialty tiles
+js/request.js        Three-step request-staff form on the Contact page
+js/explore.js        Destination explorer and assignment-style quiz
 js/usmap.js          Interactive US map
 js/city-photos.js    Which city photo goes with which job location
 js/logo.js, page.js  Logo drawing, small per-page behaviour
 assets/brand/        Logos (SVG + the original PNG)
 assets/cities/       City photos used on job cards (credited on photo-credits.html)
 assets/og-image.png  Image shown when a link is shared on social media
+build/seo-content.js Search titles, descriptions and extra questions and answers
 build/               Page generator and local preview server (Node.js, no dependencies)
 api/send-form.js     Vercel Function that emails form submissions through Microsoft 365
-vercel.json          Vercel settings: clean addresses, photo sizes, security and cache headers (generated)
+vercel.json          Vercel settings: clean addresses, www redirect, security and cache headers (generated)
 .vercelignore        Keeps HANDOVER.md, build/ and .claude/ out of the deployment, so they are not served publicly
-robots.txt, llms.txt, sitemap.xml   Files for search and AI crawlers (generated)
+robots.txt, llms.txt, llms-full.txt, sitemap.xml   Files for search and AI crawlers (generated)
 .claude/launch.json  Preview server setup for Claude Code
 ```
 
@@ -58,13 +69,14 @@ robots.txt, llms.txt, sitemap.xml   Files for search and AI crawlers (generated)
 | Facility pages (workforce solutions, credentialing, rural…) | `build/pages-facilities.js` | run the build |
 | Company pages (careers, blog, FAQs, contact, privacy) | `build/pages-company.js` | run the build |
 | Shared section templates and forms markup | `build/lib.js` | run the build |
-| Search, social and structured-data markup, site address | `build/seo.js` | run the build |
+| Search titles and descriptions, extra Q&A sections | `build/seo-content.js` | run the build |
+| Structured data, social markup, site address, opening hours for search | `build/seo.js` | run the build |
 | Photo credits | `build/photo-credits.json` | run the build |
 | `index.html`, `jobs.html`, `employers.html`, `about.html` | the HTML file itself (hand-written) | run the build |
 | Look and feel | `css/styles.css` | run the build (this updates the cache-busting `?v=`) |
 | Interactions | `js/*.js` | run the build (same reason) |
 
-For the four hand-written pages the build only refreshes the `<!-- seo:start … seo:end -->` block in `<head>` and the header and footer link lists. It leaves the page content alone.
+For the four hand-written pages the build only refreshes the `<title>`, the description, the `<!-- seo:start … seo:end -->` block in `<head>`, photo addresses, `?v=` fingerprints and the header and footer link lists. It leaves the page content alone.
 
 ## Everyday workflow
 
@@ -75,7 +87,7 @@ You need [Node.js](https://nodejs.org/). Any recent version works; it was last r
    ```bash
    node build/build.js
    ```
-   This writes every generated page plus `vercel.json`, `robots.txt`, `llms.txt` and `sitemap.xml`.
+   This writes every generated page plus `vercel.json`, `robots.txt`, `llms.txt`, `llms-full.txt` and `sitemap.xml`.
 3. Preview locally:
    ```bash
    node build/serve.js
@@ -86,6 +98,14 @@ You need [Node.js](https://nodejs.org/). Any recent version works; it was last r
    git add -A && git commit -m "Describe the change" && git push origin main
    ```
 5. Vercel deploys the repository folder as it is. The Vercel project is linked to this GitHub repo, so a push to `main` goes live on mutexhealth.com within a minute or two; see **Deployments** in the Vercel dashboard for history.
+
+**Always run the build before committing**, even after a CSS, JS or inline-script change. The build:
+- updates the `?v=<fingerprint>` on CSS and JS links. `vercel.json` tells browsers to keep those files for a year, so a stale fingerprint means visitors keep the old file.
+- recalculates the fingerprints of inline scripts in `vercel.json`. The content security policy only allows inline scripts it knows by fingerprint, so if one changes without a rebuild, browsers refuse to run it.
+
+**Line endings:** `.gitattributes` keeps every text file on LF line endings, even on Windows. Without it, Git on Windows checks out `css/` and `js/` with CRLF, and every build then gives the pages new `?v=` fingerprints even when nothing changed.
+
+**Fresh clones:** the build may warn that photos need smaller copies, because it compares file dates and a clone resets them. If no photo changed, ignore it; do not run `photo-sizes.py`, which would re-save every copy.
 
 ## Vercel project settings
 
@@ -101,15 +121,9 @@ There is no `package.json` and nothing for Vercel to install or build. Settings 
 
 Do **not** use `npm install`, `npm run build` or the output directory `build`: there is no npm project, and `build/` is the page generator, not the website (it is also left out of the upload by `.vercelignore`).
 
-Domains (Settings → Domains): `mutexhealth.com` and `www.mutexhealth.com`. Plain `http://` is redirected to `https://` by Vercel. To set up a new Vercel project from scratch: Add New → Project → import `vinod12123/Mutex_Health_care`, use the settings above, add the form environment variables (see Forms), Deploy, then add the domains.
+Domains (Settings → Domains): `mutexhealth.com` and `www.mutexhealth.com`. The `www` address is redirected (308) by a rule in `vercel.json`; do not also redirect `mutexhealth.com` to `www` in the dashboard, or the two will loop. Plain `http://` is redirected to `https://` by Vercel. To set up a new Vercel project from scratch: Add New → Project → import `vinod12123/Mutex_Health_care`, use the settings above, add the form environment variables (see Forms), Deploy, then add the domains.
 
 Checks after a deploy: `/` and `/about` load; `/HANDOVER.md` gives "page not found"; `/api/send-form` opened in a browser shows `{"ok":false,"error":"method"}`.
-
-**Always run the build before committing**, even after a CSS, JS or inline-script change. The build:
-- updates the `?v=<fingerprint>` on CSS and JS links. `vercel.json` tells browsers to keep those files for a year, so a stale fingerprint means visitors keep the old file.
-- recalculates the fingerprints of inline scripts in `vercel.json`. The content security policy only allows inline scripts it knows by fingerprint, so if one changes without a rebuild, browsers refuse to run it.
-
-**Line endings:** `.gitattributes` keeps every text file on LF line endings, even on Windows. Without it, Git on Windows checks out `css/` and `js/` with CRLF, and every build then gives the pages new `?v=` fingerprints even when nothing changed.
 
 ## Forms
 
@@ -126,7 +140,7 @@ There are six forms:
 
 **Forms are emailed through the company's Microsoft 365 mailbox by our own Vercel Function**, `api/send-form.js`. There is no third-party form service and no npm package. The browser sends each submission as JSON (form name, page, fields, and a résumé as base64) to `/api/send-form`. The function checks it, drops spam (the hidden `_gotcha` field), and sends one email per submission with Microsoft Graph, "as" the company mailbox. The email's subject names the form and the person, Reply goes to the person who filled in the form, and a résumé (PDF or Word, up to 3 MB) is attached. Only this site's own pages can use the function: requests without the site's own `Origin` header are refused, each visitor address may send at most 5 submissions per 10 minutes (answered with 429 after that), and an attachment must really be a PDF or Word file (its first bytes are checked, not only its name). The per-visitor limit lives in the function's memory, so it is best effort; for a hard limit add a rate-limit rule in Vercel (step 8 below).
 
-Until the settings below are added in Vercel, the function answers "not configured" and visitors see the phone number and email instead of a false "sent". Below that message a button opens the visitor's own email app with their answers filled in (files are not attached). So the site is safe to deploy before the setup is finished.
+Until the settings below are added in Vercel, the function answers "not configured" and visitors see the phone number and email instead of a false "sent". Below that message, "Email us your answers instead" opens the visitor's own email app with their answers filled in, addressed to `MX.SITE.email` (`MX.emailInstead` in `js/site.js`). The visitor still has to press send and attach any file; long answers are cut short. So the site is safe to deploy before the setup is finished.
 
 ### One-time setup (Microsoft 365 admin + Vercel)
 
@@ -159,21 +173,39 @@ Local preview: `node build/serve.js` runs the function too. Without the settings
 
 - `SITE_URL` in `build/seo.js` is `https://mutexhealth.com`. It drives canonical links, `sitemap.xml`, `robots.txt`, social-sharing addresses, structured data and the `www` redirect in `vercel.json`.
 - Search titles, descriptions and the extra question-and-answer sections are in `build/seo-content.js`. The build stops if two pages share a title. `llms-full.txt` (generated) holds the text of the main pages for AI assistants.
-- `UPDATED` in `build/seo.js` is the "last reviewed" date shown to search engines for the blog articles. Update it when the articles change.
-- Every page gets a title, description, Open Graph tags and JSON-LD structured data (organization, breadcrumbs, FAQs, articles).
-- `robots.txt` allows all crawlers, including AI crawlers, and blocks `/build/`. `llms.txt` is a plain-text summary of the site for AI answer engines.
+- `UPDATED` in `build/seo.js` is the "last changed" date shown to search engines for every page (and in `sitemap.xml`). Update it when content changes. `PUBLISHED` is the date the articles were first published.
+- The opening hours given to search engines are typed in `build/seo.js`. Keep them in step with `MX.SITE.hours`.
+- Every page gets a title, description, Open Graph tags and JSON-LD structured data (organization with contact details and hours, services, breadcrumbs, FAQs, articles). FAQ data always matches questions visible on the page. There is deliberately no job-posting markup while the jobs are samples.
+- Eleven pages got visible Q&A sections on 30 November 2026: the eight `staffing-*` pages, pay and benefits, licensure and workforce solutions.
+- Photos list their real widths in `srcset` (the build does this), so browsers pick a suitable size.
+- `robots.txt` allows all crawlers, including AI crawlers, and blocks `/build/`. `llms.txt` is a plain-text summary of the site for AI answer engines; it says the job listings are samples.
 - `jobs.html` is marked `noindex` because its listings are samples (see the next section).
 
 ## Important: the job listings are sample data
 
 The jobs on `jobs.html`, on the US map and in the home page counts are **generated in the browser** by a fixed-seed generator in `js/data.js` (`MX.JOBS`). They are realistic but not real openings. Start dates are worked out from today's date.
 
+On 30 November 2026 the owner chose not to put a "sample" label on them. They look real to visitors, the counts ("1,264 open jobs") appear across the site, and the Apply form works like a real one. Advertising jobs that do not exist can break consumer-protection and employment-advertising laws: get legal advice before promoting the site. Keep the page out of search, and keep the note in `llms.txt`, until real jobs are connected.
+
 Before relying on the job board:
-1. Replace the generator in `js/data.js` with a real job feed, from an ATS or a JSON file you keep up to date, in the same shape as `MX.JOBS`.
+1. Replace the generator in `js/data.js` with a real job feed, from an ATS or a JSON file you keep up to date, in the same shape as `MX.JOBS`. Job fields are put into the page without escaping (`js/site.js`, `js/jobs.js` and others): pass them through `MX.esc` first. The US map (`show()` in `js/site.js`) fails on a state with no jobs: handle that too.
 2. Remove `noindex: true` from `jobs.html` in the `HAND` list in `build/build.js`, then rebuild.
 3. Check the home page stats. With `null` they count from the job data.
 
-The "sample shortlist" of clinicians on the home page and on `employers.html` (`js/home.js`, `js/employers.js`) is illustrative too.
+The "sample shortlist" of clinicians on the home page and on `employers.html` (`js/home.js`, `js/employers.js`) is illustrative too. Its "% fit" scores were removed.
+
+## Company claims on the site
+
+Search engines and AI assistants quote these, so only publish what is true.
+
+| Claim | Position |
+|---|---|
+| "2,500+ clinicians in our talent network" | Owner says the real figure is higher (30 Nov 2026). Kept. Keep evidence for it. |
+| "All 50 states" | Confirmed by the owner (30 Nov 2026). Kept. Some states require a staffing-agency licence or registration. |
+| Reply "within one business day" | Not always met, so removed. The site says "as soon as possible" or "a real person replies". Do not bring it back. |
+| Mutex Match as ranking software | It does not exist: recruiters do the matching. The pages now describe a recruiter-led process. Do not describe it as software, scoring or ranking. |
+| Candidates "usually within days", referral bonus, benefits, "pay on every posting", credentialing steps | **Not confirmed.** |
+| Privacy policy | **Not confirmed.** Marked in the source as a draft to be reviewed by counsel. |
 
 ## Security headers
 
@@ -185,21 +217,44 @@ Photos are protected against casual copying: the right-click menu, dragging and 
 
 - Logos: `assets/brand/`. `mutex-logo-original.png` is the original Mutex logo, and the SVGs are traced versions. The logo tile is the teal-green of nurses' scrubs (`#4fcdd0` to `#1d97a3`, `MX.LOGO_GREEN` in `js/logo.js`) with a white cross; the wordmark is Mutex blue; the browser-tab icon is `assets/favicon.svg`.
 - City photos: `assets/cities/`, from Wikimedia Commons under free licences, cropped and resized. Each one is listed with author and licence on `photo-credits.html`. **If you add a photo, add its credit to `build/photo-credits.json`.** Cities without a photo get a drawn scene instead.
-- Photos of people: `assets/people/`, one per page, named after the page (`travel-nursing.jpg` goes with `travel-nursing.html`). The build puts the photo behind that page's hero automatically: drop in a JPG with the page's name and rebuild. The home page (`index.html`), `employers.html` and `about.html` are hand-written, so their photos are written directly in the HTML. Some photos come from Unsplash (free licence) and many were generated with AI (Z-Image-Turbo, Apache-2.0), including the home page team and the destination explorer's travel nurses (`vibe-*.jpg`). `build/people-photos.json` records the source of each one and feeds the credits page, which also says the AI-generated people are not real. Keep originals 2,400 px on the long side, sharp and with no blurred background, then run `python build/photo-sizes.py`.
+- Photos of people: `assets/people/`, one per page, named after the page (`travel-nursing.jpg` goes with `travel-nursing.html`). The build puts the photo behind that page's hero automatically: drop in a JPG with the page's name and rebuild. The home page (`index.html`), `employers.html` and `about.html` are hand-written, so their photos are written directly in the HTML. Some photos come from Unsplash (free licence) and many were generated with AI (Z-Image-Turbo, Apache-2.0), including the home page team and the destination explorer's travel nurses (`vibe-*.jpg`). `build/people-photos.json` records the source of each one and feeds the credits page, which says so on each AI-generated photo. (The introduction on that page still wrongly says all the people photos come from Unsplash and Pexels; see Open items.) Keep originals 2,400 px on the long side, sharp and with no blurred background, then run `python build/photo-sizes.py`.
 - Fonts: Source Serif 4 (headings) and Plus Jakarta Sans (text), loaded from Google Fonts.
 
 ## Open items for whoever takes this over
 
-- [ ] **Finish the Microsoft 365 + Vercel form setup** (see Forms) and test each of the six forms on mutexhealth.com. Until then the live function answers "not configured" and visitors are shown the phone number and email.
+Do first:
+- [ ] **Finish the Microsoft 365 + Vercel form setup** (see Forms) and test all six forms on mutexhealth.com. `MAIL_FROM` must be a real mailbox, e.g. `info@mutexhealth.com`.
+- [ ] **Replace the sample jobs with real ones**, or stop showing them (see the job listings section).
+- [ ] **Remove the old copies of the site.** On 30 November 2026 mutexhealthcare.vercel.app and mutexhealthcare2.netlify.app were both still online. The Vercel copy also shows `HANDOVER.md` publicly and has the old phone, email and form code. Delete both projects.
+- [ ] **Get the unconfirmed claims and the privacy policy reviewed** (see Company claims).
+
+Then:
 - [ ] Add the Vercel Firewall rate-limit rule for `/api/send-form` (Forms, step 8).
-- [ ] **Remove the old copies of the site.** An older Vercel project still serves the first version at mutexhealthcare.vercel.app, with `HANDOVER.md` and `build/` publicly readable and without the newer form protections. Delete that Vercel project (or move the `mutexhealthcare.vercel.app` domain to the current project first, then delete it). Also delete the old Netlify site (mutexhealthcare2.netlify.app) if it still exists.
+- [ ] Google Search Console and Bing Webmaster Tools: verify mutexhealth.com and submit `https://mutexhealth.com/sitemap.xml`.
+- [ ] Google Business Profile: same name, address and phone as the site.
+- [ ] Add official profile links (LinkedIn and others) to the organization data in `build/seo.js` as `sameAs`.
+- [ ] Run Lighthouse and Google's Rich Results Test on the live site. Neither has been run.
+- [ ] Correct the introduction on the photo credits page (`build/build.js`): many of the people are AI-generated.
+- [ ] Finish the code review. Not properly reviewed: `js/home.js`, `js/employers.js`, `js/explore.js`, `js/usmap.js`, `js/city-photos.js`, `js/logo.js`, parts of `js/page.js`, the page copy in `build/`, the hand-written pages and `css/styles.css`.
+- [ ] Local preview server (`build/serve.js`): a malformed `%` in an address stops it. Local only.
+- [ ] Update stale comments that mention Netlify or "demo forms" / "demo content" (`js/data.js`, `js/site.js`, `build/lib.js`, `index.html`).
 - [ ] Delete the old GitHub repositories `MutexCorp1618/MutexHealthcare` and `realme999/mutexhealthcare2` once nobody needs them; this project no longer pushes to them.
-- [ ] Have someone at Mutex review the copy, especially pay and benefits, licensure guidance and the privacy page, before wider promotion.
-- [ ] The comment at the top of `js/data.js` still calls the file "demo content". That is accurate for the jobs only; the contact details are real.
 
 ## History
 
 The project started on 16 November 2026. Notable steps, oldest first:
-built the site → interactive US map and guess-the-pay game → separate hiring and clinician home pages → search, social and AI-crawler markup → city photos on job cards with a credits page → clean addresses and Netlify tuning → security headers → forms sent to Netlify, demo wording removed → visual refresh ("less templated") → moved to Vercel with forms emailed through Microsoft 365 (20 Nov) → code review: form function hardened (origin check, rate limit, file signature check) and internal files kept off the live site with `.vercelignore` (26 Nov) → code moved to `vinod12123/Mutex_Health_care` and deployed on mutexhealth.com (27 Nov).
+built the site → interactive US map and guess-the-pay game → separate hiring and clinician home pages → search, social and AI-crawler markup → city photos on job cards with a credits page → clean addresses and Netlify tuning → security headers → forms sent to Netlify, demo wording removed → visual refresh ("less templated") → moved to Vercel with forms emailed through Microsoft 365 (20 Nov) → code review: form function hardened (origin check, rate limit, file signature check) and internal files kept off the live site with `.vercelignore` (27 Nov) → code moved to `vinod12123/Mutex_Health_care` and deployed on mutexhealth.com (27 Nov).
+
+Recent changes:
+
+| Commit | Date | Change |
+|---|---|---|
+| `8aa68e0` | 27 Nov 2026 | Form function: origin check, rate limit, file signature check. `.vercelignore` added |
+| `461e63a`, `91d4ecc` | 27 Nov 2026 | New repository and domain recorded here |
+| `394643d` | 27 Nov 2026 | Site email changed to info@mutexhealth.com; Mutex Corp references removed from the site |
+| `218d371` | 30 Nov 2026 | Phone changed to (214) 430-8863 |
+| `6399863` | 30 Nov 2026 | Site address switched to mutexhealth.com; unique titles and descriptions; richer structured data; Q&A on 11 pages; `llms-full.txt`; real photo widths; `www` redirect |
+| `f6ae336` | 30 Nov 2026 | `www` redirect also covers the home page |
+| `ec6b443` | 30 Nov 2026 | Reply-time promise softened; Mutex Match rewritten as recruiter-led and "% fit" scores removed; email button on failed forms; narrow-phone layout fixes |
 
 See `git log` for the full list.
