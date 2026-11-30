@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| Live site | https://mutexhealth.com/ (custom domain on Vercel; `www.mutexhealth.com` also works) |
+| Live site | https://mutexhealth.com/ (custom domain on Vercel; `www.mutexhealth.com` redirects to it) |
 | Code | https://github.com/vinod12123/Mutex_Health_care (branch `main`, the only repository in use) |
 | Hosting | Vercel, no build step (static files and clean addresses, set up in `vercel.json`) |
 | Last reviewed | 27 November 2026 |
 
-**Status on 27 November 2026:** mutexhealth.com serves the latest code. Pages, scripts, security headers and the form function all work, and the internal files (`HANDOVER.md`, `build/`, `.claude/`) are not served. Still to do: forms do not send yet (Microsoft 365 settings missing in Vercel), and search markup still names the old `vercel.app` address. See **Open items** at the end.
+**Status on 27 November 2026:** mutexhealth.com serves the latest code. Pages, scripts, security headers and the form function all work, and the internal files (`HANDOVER.md`, `build/`, `.claude/`) are not served. Still to do: forms do not send yet (Microsoft 365 settings missing in Vercel). See **Open items** at the end.
 
 ## What the site is
 
@@ -157,7 +157,8 @@ Local preview: `node build/serve.js` runs the function too. Without the settings
 
 ## Search engines and sharing
 
-- `SITE_URL` in `build/seo.js` is still `https://mutexhealthcare.vercel.app`. **Change it to `https://mutexhealth.com`, rebuild and push** (open item). It drives canonical links, `sitemap.xml`, the sitemap line in `robots.txt`, social-sharing addresses and the structured data, so until then search engines are told the old address is the real one.
+- `SITE_URL` in `build/seo.js` is `https://mutexhealth.com`. It drives canonical links, `sitemap.xml`, `robots.txt`, social-sharing addresses, structured data and the `www` redirect in `vercel.json`.
+- Search titles, descriptions and the extra question-and-answer sections are in `build/seo-content.js`. The build stops if two pages share a title. `llms-full.txt` (generated) holds the text of the main pages for AI assistants.
 - `UPDATED` in `build/seo.js` is the "last reviewed" date shown to search engines for the blog articles. Update it when the articles change.
 - Every page gets a title, description, Open Graph tags and JSON-LD structured data (organization, breadcrumbs, FAQs, articles).
 - `robots.txt` allows all crawlers, including AI crawlers, and blocks `/build/`. `llms.txt` is a plain-text summary of the site for AI answer engines.
@@ -189,10 +190,8 @@ Photos are protected against casual copying: the right-click menu, dragging and 
 
 ## Open items for whoever takes this over
 
-- [ ] **Switch `SITE_URL` to `https://mutexhealth.com`** in `build/seo.js`, rebuild and push (see Search engines).
 - [ ] **Finish the Microsoft 365 + Vercel form setup** (see Forms) and test each of the six forms on mutexhealth.com. Until then the live function answers "not configured" and visitors are shown the phone number and email.
 - [ ] Add the Vercel Firewall rate-limit rule for `/api/send-form` (Forms, step 8).
-- [ ] Redirect `www.mutexhealth.com` to `mutexhealth.com` (Vercel → Settings → Domains → edit `www` → Redirect to `mutexhealth.com`, 308). Today both serve the site.
 - [ ] **Remove the old copies of the site.** An older Vercel project still serves the first version at mutexhealthcare.vercel.app, with `HANDOVER.md` and `build/` publicly readable and without the newer form protections. Delete that Vercel project (or move the `mutexhealthcare.vercel.app` domain to the current project first, then delete it). Also delete the old Netlify site (mutexhealthcare2.netlify.app) if it still exists.
 - [ ] Delete the old GitHub repositories `MutexCorp1618/MutexHealthcare` and `realme999/mutexhealthcare2` once nobody needs them; this project no longer pushes to them.
 - [ ] Have someone at Mutex review the copy, especially pay and benefits, licensure guidance and the privacy page, before wider promotion.

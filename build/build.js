@@ -20,6 +20,8 @@ require(path.join(ROOT, 'js', 'data.js'));
 const MX = global.MX;
 const L = require('./lib');
 const SEO = require('./seo');
+const { META, FAQ, staffingFaq } = require('./seo-content');
+const SPEC = require('./specialties');
 
 const FONT = 'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
 const out = (file, text) => fs.writeFileSync(path.join(ROOT, file), text);
@@ -47,13 +49,28 @@ const photoV = (name) => (MX.PHOTO_V[name] ? `?v=${MX.PHOTO_V[name]}` : '');
 
 const imgUrl = (src, w) => MX.img(src, Number(w)).replace(/&/g, '&amp;');
 function finish(html) {
-  return html
+  return honestSrcset(html
     .replace(/\/\.netlify\/images\?url=\/([^&"]+)&amp;w=(\d+)(?:&amp;[a-z]+=[\w]+)*/g, (m, src, w) => imgUrl(src, w))
     .replace(/\/_vercel\/image\?url=%2F([^&"]+)&amp;w=(\d+)(?:&amp;[a-z]+=[\w]+)*/g, (m, src, w) => imgUrl(decodeURIComponent(src), w))
     .replace(/assets\/people\/(?:(\d+)\/)?([\w-]+)\.jpg(?:\?v=\w+)?/g, (m, w, name) => (w ? imgUrl(`assets/people/${name}.jpg`, w) : `assets/people/${name}.jpg${photoV(name)}`))
     .replace(/href="(?!https?:|\/|#|mailto:|tel:)([a-z0-9-]+)\.html((?:[?#][^"]*)?)"/g, (m, name, rest) => (name === 'index' ? `href="./${rest}"` : `href="${name}${rest}"`))
     .replace(/(href|src)="((?:css|js)\/[\w.-]+\.(?:css|js))(?:\?v=\w+)?"/g, (m, attr, rel) => `${attr}="${rel}?v=${fingerprint(rel)}"`)
-    .replace(/href="assets\/favicon\.svg(?:\?v=\w+)?"/g, () => `href="assets/favicon.svg?v=${fingerprint('assets/favicon.svg')}"`);
+    .replace(/href="assets\/favicon\.svg(?:\?v=\w+)?"/g, () => `href="assets/favicon.svg?v=${fingerprint('assets/favicon.svg')}"`));
+}
+
+/* Label each photo in a srcset with its real width, so browsers pick the smallest one that is sharp enough */
+const origWidth = {};
+function honestSrcset(html) {
+  if (MX.SITE.imageCdn !== 'local') return html;
+  return html.replace(/srcset="([^"]*assets\/people\/[^"]*)"/g, (m, set) => {
+    const byUrl = new Map();
+    set.split(/,\s+/).forEach((c) => {
+      const url = c.split(' ')[0], [, dir, name] = /assets\/people\/(?:(\d+)\/)?([\w-]+)\.jpg/.exec(url);
+      const full = origWidth[name] || (origWidth[name] = jpegSize(path.join(PEOPLE_DIR, name + '.jpg')).w);
+      byUrl.set(url, dir ? Math.min(Number(dir), full) : full);
+    });
+    return `srcset="${[...byUrl].map(([u, w]) => `${u} ${w}w`).join(', ')}"`;
+  });
 }
 
 function layout(p, nav) {
@@ -71,7 +88,7 @@ function layout(p, nav) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${SEO.strip(p.title)} | Mutex Healthcare Staffing</title>
+  <title>${SEO.strip(p.title).replace(/&/g, '&amp;')}</title>
   <meta name="description" content="${SEO.strip(p.desc).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">
   ${SEO.head(p, MX)}
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -222,6 +239,23 @@ pages.forEach((p) => {
   p.blocks.splice(at, 0, L.gallery(tiles.slice(0, 3)));
 });
 
+/* Questions and answers for pages that had none (build/seo-content.js), just before the closing call to action */
+MX.SPECIALTIES.forEach((sp) => {
+  const roles = MX.ROLES.filter((r) => r.specialty === sp.id).map((r) => r.title);
+  FAQ[`staffing-${SPEC[sp.id].slug}.html`] = staffingFaq(SPEC[sp.id].short, roles, SPEC[sp.id].units);
+});
+pages.forEach((p) => {
+  if (FAQ[p.file]) p.blocks.splice(p.blocks.length - 1, 0, L.faq({ items: FAQ[p.file] }));
+});
+
+/* Search titles and descriptions (build/seo-content.js). p.short keeps the plain name for links. */
+pages.forEach((p) => {
+  const [title, desc] = META[p.file] || [];
+  p.short = p.title;
+  p.title = title || `${p.title} | Mutex Healthcare`;
+  p.desc = desc || p.desc;
+});
+
 pages.forEach((p) => {
   // pull breadcrumbs and questions out of the blocks so the structured data matches what is on the page
   const blocks = p.blocks.filter(Boolean);
@@ -232,21 +266,25 @@ pages.forEach((p) => {
 
 /* ---------- Pages written by hand: read their title, description and questions ---------- */
 const HAND = [
-  { file: 'index.html', crumbs: [] },
-  { file: 'jobs.html', crumbs: [['Find jobs']], noindex: true }, // sample listings: keep out of search until a real job feed is connected
-  { file: 'employers.html', crumbs: [['Staffing services']] },
-  { file: 'about.html', crumbs: [['About us']] },
+  { file: 'index.html', short: 'Home', crumbs: [] },
+  { file: 'jobs.html', short: 'Find Healthcare Jobs', crumbs: [['Find jobs']], noindex: true }, // sample listings: keep out of search until a real job feed is connected
+  { file: 'employers.html', short: 'Healthcare Staffing Services', crumbs: [['Staffing services']] },
+  { file: 'about.html', short: 'About Us', crumbs: [['About us']] },
 ].map((h) => {
-  const html = fs.readFileSync(path.join(ROOT, h.file), 'utf8');
-  const title = (/<title>([\s\S]*?)<\/title>/.exec(html) || [])[1] || '';
+  let html = fs.readFileSync(path.join(ROOT, h.file), 'utf8');
+  const [title, newDesc] = META[h.file];
+  html = html.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${title.replace(/&/g, '&amp;')}</title>`);
+  if (newDesc) html = html.replace(/<meta name="description" content="[^"]*"/, () => `<meta name="description" content="${newDesc.replace(/&/g, '&amp;')}"`);
   const desc = (/<meta name="description" content="([^"]*)"/.exec(html) || [])[1] || '';
   const faqs = [...html.matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map((m) => [m[1], m[2]]);
-  return { ...h, html, title, short: title.split(' | ')[0], desc, faqs };
+  return { ...h, html, title, desc, faqs };
 });
 
 const names = new Set();
 const all = [...HAND, ...pages];
 all.forEach((p) => { if (names.has(p.file)) throw new Error('Duplicate page: ' + p.file); names.add(p.file); });
+const titles = new Set();
+all.forEach((p) => { if (titles.has(p.title)) throw new Error('Two pages share a title: ' + p.title); titles.add(p.title); });
 const nav = SEO.fallbackNav(all);
 
 pages.forEach((p) => out(p.file, finish(layout(p, nav))));
@@ -304,6 +342,8 @@ const vercel = {
     minimumCacheTTL: 2678400,
     localPatterns: [{ pathname: '^/assets/.*$', search: '' }],
   } } : {}),
+  // one address per page: www goes to the main domain
+  redirects: [{ source: '/:path*', has: [{ type: 'host', value: 'www.' + new URL(SEO.SITE_URL).host }], destination: SEO.SITE_URL + '/:path*', permanent: true }],
   headers: [
     { source: '/(.*)', headers: [
       header('X-Frame-Options', 'SAMEORIGIN'),
@@ -339,6 +379,7 @@ if (MX.SITE.imageCdn === 'local') {
 /* ---------- Files for crawlers ---------- */
 out('robots.txt', SEO.robotsTxt());
 out('llms.txt', SEO.llmsTxt(all, MX));
+out('llms-full.txt', SEO.llmsFullTxt(all, (f) => fs.readFileSync(path.join(ROOT, f), 'utf8')));
 const sitemap = SEO.sitemapXml(all);
 if (sitemap) out('sitemap.xml', sitemap);
 else if (fs.existsSync(path.join(ROOT, 'sitemap.xml'))) fs.unlinkSync(path.join(ROOT, 'sitemap.xml'));

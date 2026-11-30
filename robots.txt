@@ -51,4 +51,4 @@ User-agent: CCBot
 Allow: /
 Disallow: /build/
 
-Sitemap: https://mutexhealthcare.vercel.app/sitemap.xml
+Sitemap: https://mutexhealth.com/sitemap.xml
