@@ -13,7 +13,6 @@
 - **Working:** mutexhealth.com serves the latest code. Pages, security headers, search markup and the `www` redirect are checked, and the internal files (`HANDOVER.md`, `build/`, `.claude/`) are not served from it.
 - **Not working yet:** forms do not email anyone. The Microsoft 365 settings are missing in Vercel, so the function answers "not-configured". Visitors get the phone number, the email address and an "Email us your answers instead" button.
 - **Main risk:** the jobs on the site are generated samples, shown without a label, and visitors can apply to them. See **Important: the job listings are sample data**.
-- **Still public elsewhere:** old copies of the site at mutexhealthcare.vercel.app and mutexhealthcare2.netlify.app.
 
 See **Open items** for what is left.
 
@@ -225,7 +224,6 @@ Photos are protected against casual copying: the right-click menu, dragging and 
 Do first:
 - [ ] **Finish the Microsoft 365 + Vercel form setup** (see Forms) and test all six forms on mutexhealth.com. `MAIL_FROM` must be a real mailbox, e.g. `info@mutexhealth.com`.
 - [ ] **Replace the sample jobs with real ones**, or stop showing them (see the job listings section).
-- [ ] **Remove the old copies of the site.** On 30 November 2026 mutexhealthcare.vercel.app and mutexhealthcare2.netlify.app were both still online. The Vercel copy also shows `HANDOVER.md` publicly and has the old phone, email and form code. Delete both projects.
 - [ ] **Get the unconfirmed claims and the privacy policy reviewed** (see Company claims).
 
 Then:
