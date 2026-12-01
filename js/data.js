@@ -19,10 +19,7 @@
        made by build/photo-sizes.py; the clearest option), 'vercel' (Vercel Image Optimization, which
        softens detail), 'netlify' (Netlify Image CDN) or false (always the original file). */
     imageCdn: 'local',
-    /* Where forms are sent: our own Vercel Function (api/send-form.js), which emails each submission
-       through the company's Microsoft 365 mailbox. Until its settings are added in Vercel it answers
-       "not configured" and visitors see the phone number and email instead of a false "sent".
-       null = forms send nothing. */
+    /* Where forms are sent. null = forms send nothing. */
     formEndpoint: '/api/send-form',
     /* Attach résumés (PDF or Word, up to 3 MB) to the email. Larger files are not sent; the email
        names the file instead, so a recruiter can ask for it. */

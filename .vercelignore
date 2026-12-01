@@ -3,3 +3,5 @@
 HANDOVER.md
 build/
 .claude/
+.gitattributes
+.nojekyll

@@ -352,11 +352,7 @@
       ${SITE.demoMode ? '<div><span class="demo-note">Demo mode: this form is not connected yet, so nothing was sent.</span></div>' : ''}
     </div>`;
 
-  /* Sends a form to MX.SITE.formEndpoint (js/data.js): our Vercel Function api/send-form.js, which emails
-     it through Microsoft 365. Sent as JSON: the form's name, the page, the fields, and a résumé as base64
-     (PDF or Word up to 3 MB; otherwise the email names the file so a recruiter can ask for it).
-     Resolves true only when the email was sent; false when it was not (not set up yet, offline, an
-     error), so the visitor sees the phone number and email instead. In demo mode nothing is sent. */
+  /* Sends a form. Resolves true only when it was really delivered, so the visitor never sees a false "sent". */
   MX.sendForm = async function (name, data) {
     if (SITE.demoMode) return true;
     if (!SITE.formEndpoint) return false;

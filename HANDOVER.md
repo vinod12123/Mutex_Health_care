@@ -45,6 +45,8 @@ assets/cities/       City photos used on job cards (credited on photo-credits.ht
 assets/og-image.png  Image shown when a link is shared on social media
 build/seo-content.js Search titles, descriptions and extra questions and answers
 build/               Page generator and local preview server (Node.js, no dependencies)
+api/_mail.js         Shared Microsoft sign-in and token encryption (not served)
+api/connect-mail.js  Page to connect the sending mailbox; off unless MAIL_SETUP_KEY is set
 api/send-form.js     Vercel Function that emails form submissions through Microsoft 365
 vercel.json          Vercel settings: clean addresses, www redirect, security and cache headers (generated)
 .vercelignore        Keeps HANDOVER.md, build/ and .claude/ out of the deployment, so they are not served publicly
@@ -120,7 +122,7 @@ Do **not** use `npm install`, `npm run build` or the output directory `build`: t
 
 Domains (Settings → Domains): `mutexhealth.com` and `www.mutexhealth.com`. The `www` address is redirected (308) by a rule in `vercel.json`; do not also redirect `mutexhealth.com` to `www` in the dashboard, or the two will loop. Plain `http://` is redirected to `https://` by Vercel. To set up a new Vercel project from scratch: Add New → Project → import `vinod12123/Mutex_Health_care`, use the settings above, add the form environment variables (see Forms), Deploy, then add the domains.
 
-Checks after a deploy: `/` and `/about` load; `/HANDOVER.md` gives "page not found"; `/api/send-form` opened in a browser shows `{"ok":false,"error":"method"}`.
+Checks after a deploy: `/` and `/about` load; `/HANDOVER.md` gives "page not found"; `/api/send-form` opened in a browser shows `{"ok":false}`.
 
 ## Forms
 
@@ -137,27 +139,26 @@ There are six forms:
 
 **Forms are emailed through the company's Microsoft 365 mailbox by our own Vercel Function**, `api/send-form.js`. There is no third-party form service and no npm package. The browser sends each submission as JSON (form name, page, fields, and a résumé as base64) to `/api/send-form`. The function checks it, drops spam (the hidden `_gotcha` field), and sends one email per submission with Microsoft Graph, "as" the company mailbox. The email's subject names the form and the person, Reply goes to the person who filled in the form, and a résumé (PDF or Word, up to 3 MB) is attached. Only this site's own pages can use the function.
 
-Until the settings below are added in Vercel, the function answers "not configured" and visitors see the phone number and email instead of a false "sent". Below that message, "Email us your answers instead" opens the visitor's own email app with their answers filled in, addressed to `MX.SITE.email` (`MX.emailInstead` in `js/site.js`). The visitor still has to press send and attach any file; long answers are cut short. So the site is safe to deploy before the setup is finished.
+Until the settings below are added in Vercel, the function answers 503 and visitors see the phone number and email instead of a false "sent". Below that message, "Email us your answers instead" opens the visitor's own email app with their answers filled in, addressed to `MX.SITE.email` (`MX.emailInstead` in `js/site.js`). The visitor still has to press send and attach any file; long answers are cut short. So the site is safe to deploy before the setup is finished.
 
-### One-time setup (Microsoft 365 admin + Vercel)
+### One-time setup (Microsoft Entra + Vercel, no commands)
 
-1. **Microsoft Entra admin center** (entra.microsoft.com) → App registrations → New registration. Name: `Mutex website forms`, single tenant, no redirect URI.
-2. In the new app: **API permissions** → Add a permission → Microsoft Graph → **Application permissions** → `Mail.Send` → Add. Then **Grant admin consent**.
-3. **Certificates & secrets** → New client secret (24 months). Copy the secret **Value** straight into Vercel (step 5). It is shown only once.
-4. Recommended: limit the app to the one mailbox, so it cannot send as anyone else. In Exchange Online PowerShell: `New-ApplicationAccessPolicy -AppId <client id> -PolicyScopeGroupId info@mutexhealth.com -AccessRight RestrictAccess -Description "Website forms"`.
-5. **Vercel** → the project → Settings → Environment Variables (Production), add:
-   - `M365_TENANT_ID`: Directory (tenant) ID, from the app's Overview page
-   - `M365_CLIENT_ID`: Application (client) ID, from the same page
-   - `M365_CLIENT_SECRET`: the secret value from step 3
-   - `MAIL_FROM`: the mailbox to send from, e.g. `info@mutexhealth.com`
-   - `MAIL_TO`: who receives submissions, comma-separated (optional; defaults to `MAIL_FROM`)
-6. Vercel → Deployments → the latest one → **Redeploy**, so the function sees the new settings.
-7. Send a test from each of the six forms on the live site. If an email does not arrive, Vercel → the project → Logs shows the function's error (for example a missing permission).
-8. Recommended: Vercel → the project → Firewall → add a custom rule with a rate limit for requests whose path is `/api/send-form` (for example 10 requests per minute per IP, action Deny).
+The site signs in as **one mailbox only**, with *delegated* permission, so lost keys cannot send as anyone else or read mail. Code: `api/_mail.js`, `api/connect-mail.js`, `api/send-form.js`. Never write keys or tokens in this file, in Git or in chat.
 
-The client secret expires (24 months in step 3). Put a reminder in the calendar: create a new secret, update `M365_CLIENT_SECRET` in Vercel, redeploy.
+1. The sending mailbox (`MAIL_FROM`) is a licensed user with no admin roles and no Send As, Send on behalf or Full Access on other mailboxes. Turn on two-step login.
+2. entra.microsoft.com → **App registrations → New registration**: single tenant, redirect URI type **Web** = `https://mutexhealth.com/api/connect-mail`.
+3. **API permissions → Microsoft Graph → Delegated**: `Mail.Send`, `User.Read`, `offline_access`. **Never add anything under Application permissions.**
+4. **Enterprise applications** → the app → Properties → **Assignment required: Yes**; Users and groups → assign **only** the sending mailbox. Then **Grant admin consent** on the API permissions page.
+5. **Certificates & secrets** → New client secret.
+6. Vercel → Environment Variables (Production): `M365_TENANT_ID`, `M365_CLIENT_ID`, `M365_CLIENT_SECRET`, `MAIL_FROM`, `MAIL_TO` (comma-separated for several), and `MAIL_SETUP_KEY` (random, 32+ characters). **Redeploy.**
+7. Open `https://mutexhealth.com/api/connect-mail` in a private window, enter the setup key, sign in as the sending mailbox. Copy the encrypted value shown into Vercel as `M365_REFRESH_TOKEN`.
+8. **Delete `MAIL_SETUP_KEY`** (the page then answers 404) and **Redeploy**.
+9. Test all six forms, at most 5 in 10 minutes. The reason for a failure is only in Vercel → Logs; visitors and the API response get no details.
+10. Vercel → Firewall: add a rate-limit rule for `/api/send-form`.
 
-Local preview: `node build/serve.js` runs the function too. Without the settings in your environment it answers "not configured", which is expected.
+**Every 75 days**, after a password change, and after **any change of client secret**: repeat steps 6 to 8 (the stored token is encrypted with the client secret and expires after about 90 days). **If keys leak:** delete the client secret, sign the mailbox out of all sessions, then set up again.
+
+Local preview: `node build/serve.js` runs the function too. Without the settings in your environment it answers 503, which is expected.
 
 ## Switches in `js/data.js`
 
