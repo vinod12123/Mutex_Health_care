@@ -12,21 +12,10 @@
    The browser sends JSON: { form, page, fields: { name: value }, files: [{ name, type, data (base64) }] }. */
 'use strict';
 const mail = require('./_mail');
+const { FORMS, EMAIL_RE, build } = require('./_email');
 
-const FORMS = {
-  'job-application': 'New job application',
-  'talent-network': 'New talent network sign-up',
-  referral: 'New referral',
-  contact: 'New contact message',
-  careers: 'New careers enquiry',
-  'staff-request': 'New staff request',
-};
 const MAX_FIELDS = 40, MAX_VALUE = 5000, MAX_FILE = 3 * 1024 * 1024;
 const FILE_TYPES = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
-const EMAIL_RE = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/;
-
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const label = (k) => k.replace(/[-_]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 const send = (res, status, body) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(body)); };
 
 /* Only this site's own pages may post here (stops other websites using it to send mail).
@@ -107,24 +96,16 @@ module.exports = async function handler(req, res) {
     attachments.push({ '@odata.type': '#microsoft.graph.fileAttachment', name, contentType: FILE_TYPES[ext], contentBytes: bytes.toString('base64') });
   }
 
-  const get = (k) => (fields.find(([n]) => n === k) || [])[1] || '';
-  const who = [get('first'), get('last')].join(' ').trim() || get('name');
-  const reply = get('email');
   const page = typeof body.page === 'string' ? body.page.slice(0, 200) : '';
-  const rows = fields.map(([k, v]) => `<tr><th align="left" valign="top" style="padding:6px 16px 6px 0;color:#555;font-weight:600;white-space:nowrap">${esc(label(k))}</th><td style="padding:6px 0">${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('');
-  const html = `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#111">
-<p style="font-size:16px;margin:0 0 12px"><b>${esc(FORMS[form])}</b> from the Mutex Healthcare Staffing website.</p>
-<table cellspacing="0" cellpadding="0">${rows}</table>
-${attachments.length ? `<p style="color:#555">Attached: ${attachments.map((a) => esc(a.name)).join(', ')}</p>` : ''}
-<p style="color:#888;font-size:12px;margin-top:20px">Sent from ${esc(page || 'the website')} · ${new Date().toUTCString()}${EMAIL_RE.test(reply) ? ' · Reply to this email to answer the sender.' : ''}</p></div>`;
+  const { subject, html, who, email: reply } = build({ form, fields, page, files: attachments.map((a) => ({ name: a.name, size: Buffer.byteLength(a.contentBytes, 'base64') })) });
 
   const to = env.MAIL_TO.split(',').map((s) => s.trim()).filter((s) => EMAIL_RE.test(s));
   if (!to.length) { console.error('MAIL_TO has no valid address'); return send(res, 503, { ok: false }); }
   const message = {
-    subject: `${FORMS[form]}${who ? ': ' + who.slice(0, 80) : ''} (Mutex website)`,
+    subject,
     body: { contentType: 'HTML', content: html },
     toRecipients: to.map((address) => ({ emailAddress: { address } })),
-    ...(EMAIL_RE.test(reply) ? { replyTo: [{ emailAddress: { address: reply, ...(who ? { name: who.slice(0, 80) } : {}) } }] } : {}),
+    ...(reply ? { replyTo: [{ emailAddress: { address: reply, ...(who ? { name: who } : {}) } }] } : {}),
     ...(attachments.length ? { attachments } : {}),
   };
 

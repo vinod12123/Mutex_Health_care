@@ -45,6 +45,7 @@ assets/cities/       City photos used on job cards (credited on photo-credits.ht
 assets/og-image.png  Image shown when a link is shared on social media
 build/seo-content.js Search titles, descriptions and extra questions and answers
 build/               Page generator and local preview server (Node.js, no dependencies)
+api/_email.js        Layout of the form emails: colors, labels and field order (not served)
 api/_mail.js         Shared Microsoft sign-in and token encryption (not served)
 api/connect-mail.js  Page to connect the sending mailbox; off unless MAIL_SETUP_KEY is set
 api/send-form.js     Vercel Function that emails form submissions through Microsoft 365
