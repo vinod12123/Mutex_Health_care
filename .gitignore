@@ -1,0 +1,5 @@
+# Real settings never go into Git
+.env
+.env.*
+!.env.example
+.vercel/

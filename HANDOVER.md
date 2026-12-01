@@ -50,6 +50,7 @@ api/connect-mail.js  Page to connect the sending mailbox; off unless MAIL_SETUP_
 api/send-form.js     Vercel Function that emails form submissions through Microsoft 365
 vercel.json          Vercel settings: clean addresses, www redirect, security and cache headers (generated)
 .vercelignore        Keeps HANDOVER.md, build/ and .claude/ out of the deployment, so they are not served publicly
+.env.example         Names of the settings the forms need, without values (real .env files are ignored by Git)
 robots.txt, llms.txt, llms-full.txt, sitemap.xml   Files for search and AI crawlers (generated)
 .claude/launch.json  Preview server setup for Claude Code
 ```
