@@ -52,6 +52,8 @@ api/send-form.js     Vercel Function that emails form submissions through Micros
 vercel.json          Vercel settings: clean addresses, www redirect, security and cache headers (generated)
 .vercelignore        Keeps HANDOVER.md, build/ and .claude/ out of the deployment, so they are not served publicly
 .env.example         Names of the settings the forms need, without values (real .env files are ignored by Git)
+.githooks/           Git guard: blocks secrets, private files and personal data before every commit and push
+.claude/skills/      Claude skill soc-git-guard: security steps for commits, pushes and leaks
 robots.txt, llms.txt, llms-full.txt, sitemap.xml   Files for search and AI crawlers (generated)
 .claude/launch.json  Preview server setup for Claude Code
 ```
@@ -107,6 +109,8 @@ You need [Node.js](https://nodejs.org/). Any recent version works; it was last r
 **Line endings:** `.gitattributes` keeps every text file on LF line endings, even on Windows. Without it, Git on Windows checks out `css/` and `js/` with CRLF, and every build then gives the pages new `?v=` fingerprints even when nothing changed.
 
 **Fresh clones:** the build may warn that photos need smaller copies, because it compares file dates and a clone resets them. If no photo changed, ignore it; do not run `photo-sizes.py`, which would re-save every copy.
+
+**Git guard:** run `git config core.hooksPath .githooks` once in every copy of the project. Then every commit and push is checked for keys, tokens, `.env` files, résumés, exports, logs and personal data, and stopped if any are found. Check the whole history with `node .githooks/guard.js history`. Never skip it with `--no-verify`. It runs only on computers where it is turned on, so also turn on GitHub **Secret scanning** and **Push protection**.
 
 ## Vercel project settings
 

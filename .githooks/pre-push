@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs .githooks/guard.js on every commit about to be pushed.
+exec node "$(git rev-parse --show-toplevel)/.githooks/guard.js" pre-push

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs .githooks/guard.js before every commit. Turn on once per copy: git config core.hooksPath .githooks
+exec node "$(git rev-parse --show-toplevel)/.githooks/guard.js" staged
