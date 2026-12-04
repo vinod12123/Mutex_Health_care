@@ -1,6 +1,6 @@
 /* Mutex Healthcare Staffing — logo.
    The MUTEX wordmark is redrawn as vector from the original Mutex logo. The healthcare version adds a
-   first-aid tile in the light green of nurses' scrubs (white cross, navy heartbeat through it)
+   rounded first-aid tile in the same Mutex blue (white cross, blue heartbeat through it)
    and the name underneath, in Mutex blue. Standalone copies live in assets/brand/.
    MX.logoSVG(id, light, standalone)
      id         unique prefix for the gradient id (needed when a page shows the logo more than once)
@@ -19,15 +19,15 @@
     '<path d="M172 12H212V19H181V25H193V31H181V37H212V43H162V22Q162 12 172 12Z"/>' +
     '<path d="M249 12H261.5L230.5 43H218Z"/><path d="M237 0H292L274 18V7H244Z"/><path d="M81 49H249L256 56H81Z"/>';
   /* The tile, and the white cross drawn on top of it */
-  const TILE = 'M12 0H56V44L44 56H0V12Z';
+  const TILE = 'M14 0H42A14 14 0 0 1 56 14V42A14 14 0 0 1 42 56H14A14 14 0 0 1 0 42V14A14 14 0 0 1 14 0Z';
   const CROSS = 'M21.5 9h13v12.5H47v13H34.5V47h-13V34.5H9v-13h12.5Z';
   const PULSE = 'M10.5 28h9.5l3-6.5 5 13 4-9.5 2 3h11.5';
 
   MX.LOGO_BLUE = ['#0f5fcb', '#164a9f', '#183574'];
-  MX.LOGO_GREEN = ['#4fcdd0', '#33b5bd', '#1d97a3'];   /* scrubs teal-green, light to deeper */
+  MX.LOGO_TILE = MX.LOGO_BLUE;   /* the health tile matches the MUTEX lettering (changed from teal on 4 Dec 2026) */
   MX.logoSVG = function (id = 'mx', light = false, standalone = false) {
     const [c1, c2, c3] = MX.LOGO_BLUE;
-    const [g1, g2, g3] = MX.LOGO_GREEN;
+    const [g1, g2, g3] = MX.LOGO_TILE;
     const paint = light ? '#fff' : `url(#${id}b)`;
     const font = standalone ? ` font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif"` : '';
     const head = standalone
@@ -38,7 +38,7 @@
     return head + defs +
       `<path d="${TILE}" fill="url(#${id}g)"/>` +
       `<path d="${CROSS}" fill="#fff"/>` +
-      `<path d="${PULSE}" fill="none" stroke="${c3}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path d="${PULSE}" fill="none" stroke="${c1}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>` +
       `<g fill="${paint}" transform="translate(68 0)">${WORD}</g>` +
       `<text x="69" y="76" textLength="293" lengthAdjust="spacing" font-size="13.5" font-weight="800" fill="${light ? '#fff' : c3}"${font}>HEALTHCARE STAFFING</text>` +
       '</svg>';
