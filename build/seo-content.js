@@ -34,7 +34,6 @@ const META = {
   'blog-reading-a-pay-package.html': ['How to Read a Travel Nurse Pay Package' + B, ''],
   'faqs.html': ['Healthcare Staffing FAQs' + B, 'Answers about healthcare staffing with Mutex: how to apply, how pay is shown, how credentialing works and how facilities request staff.'],
   'contact.html': ['Contact Us & Request Healthcare Staff' + B, 'Request healthcare staff or contact Mutex Healthcare Staffing in Frisco, Texas. Every request and question is answered as soon as possible.'],
-  'brand.html': ['Logo and Brand Assets' + B, 'Download or copy the Mutex Healthcare Staffing logo: colour and white versions and the icon, in 4K PNG, JPEG, transparent PNG and SVG.'],
   'privacy.html': ['Privacy Policy' + B, 'How Mutex Healthcare Staffing collects, uses, shares and protects the personal information of clinicians, facilities and website visitors.'],
   'specialty-nursing.html': ['Nursing Jobs: ICU, ER, Med-Surg, L&D' + B, ''],
   'specialty-allied-health.html': ['Allied Health Jobs: Lab, RT, Surgical' + B, ''],

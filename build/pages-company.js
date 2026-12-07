@@ -279,47 +279,6 @@ module.exports = (L) => {
     ],
   });
 
-  /* ---------- Brand assets: the logo to download or copy (files in assets/brand/) ---------- */
-  const D = 'assets/brand/download/';
-  const kb = (f) => { try { const b = require('fs').statSync(require('path').join(__dirname, '..', f)).size; return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB'; } catch (e) { return ''; } };
-  const dl = (href, label) => `<a class="btn btn-ghost btn-sm" href="${href}" download>${icon('download')}${label}<small>${kb(href)}</small></a>`;
-  const asset = ({ title, use, preview, dark, png, jpg, transparent, svg }) => `
-      <article class="brand-card" data-reveal>
-        <div class="brand-preview${dark ? ' dark' : ''}"><img src="${preview}" alt="${title}" width="600" height="${/icon/.test(preview) ? 600 : 131}" loading="lazy" draggable="true"></div>
-        <div class="brand-body">
-          <h3>${title}</h3>
-          <p>${use}</p>
-          <div class="brand-row"><b>Download</b>${dl(png, 'PNG 4K')}${dl(jpg, 'JPEG 4K')}${dl(transparent, 'Transparent PNG 4K')}${dl(svg, 'SVG')}</div>
-          <div class="brand-row"><b>Copy</b><button class="btn btn-ghost btn-sm" type="button" data-copy-img="${transparent}">${icon('copy')}Copy image</button><button class="btn btn-ghost btn-sm" type="button" data-copy-svg="${svg}">${icon('copy')}Copy SVG code</button></div>
-        </div>
-      </article>`;
-  pages.push({
-    file: 'brand.html', nav: 'about',
-    title: 'Brand Assets',
-    desc: 'Download or copy the Mutex Healthcare Staffing logo: colour and white versions and the icon, in 4K PNG and JPEG, transparent PNG and SVG.',
-    blocks: [
-      hero({
-        crumbs: [['Company', 'about.html'], ['Brand assets']],
-        eyebrow: 'Brand assets',
-        title: 'Our logo, <em>ready to use.</em>',
-        lead: 'Download the Mutex Healthcare Staffing logo or copy it straight into a document. Every image is 4K (3840 by 2160 pixels) with the whole logo and clear space around it.',
-      }),
-      raw(`
-    <div class="brand-grid">${[
-      { title: 'Logo, colour', use: 'For white or light backgrounds.', preview: 'assets/brand/mutex-healthcare-logo.svg', png: D + 'mutex-logo-color-on-white-4K.png', jpg: D + 'mutex-logo-color-on-white-4K.jpg', transparent: D + 'mutex-logo-color-transparent-4K.png', svg: 'assets/brand/mutex-healthcare-logo.svg' },
-      { title: 'Logo, white', use: 'For dark backgrounds and photos.', preview: 'assets/brand/mutex-healthcare-logo-white.svg', dark: true, png: D + 'mutex-logo-white-on-navy-4K.png', jpg: D + 'mutex-logo-white-on-navy-4K.jpg', transparent: D + 'mutex-logo-white-transparent-4K.png', svg: 'assets/brand/mutex-healthcare-logo-white.svg' },
-      { title: 'Icon', use: 'For profile pictures, app icons and small spaces.', preview: 'assets/brand/mutex-healthcare-emblem.svg', png: D + 'mutex-icon-on-white-4K.png', jpg: D + 'mutex-icon-on-white-4K.jpg', transparent: D + 'mutex-icon-transparent-4K.png', svg: 'assets/brand/mutex-healthcare-emblem.svg' },
-    ].map(asset).join('')}
-    </div>`),
-      split({
-        eyebrow: 'Using the logo', title: 'A few simple rules',
-        paras: ['Use the files as they are. If you need another size, format or colour, ask us and we will send it.'],
-        checklist: ['Keep clear space around the logo', 'Do not stretch, squash or rotate it', 'Do not change its colours or add effects', 'Use the white version on dark backgrounds'],
-        side: listCard('Colours', ['Mutex blue <b>#0F5FCB</b> to <b>#183574</b>', 'Dark navy <b>#0A1F44</b>', 'Font for "HEALTHCARE STAFFING": Plus Jakarta Sans'], btn('Contact us', 'contact.html', 'dark', '')),
-      }),
-    ],
-  });
-
   /* ---------- Privacy ---------- */
   pages.push({
     file: 'privacy.html', nav: 'about',

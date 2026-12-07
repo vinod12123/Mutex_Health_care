@@ -45,8 +45,6 @@
     fileCheck: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/>',
     award: '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
     chevron: '<path d="m6 9 6 6 6-6"/>',
-    download: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
-    copy: '<rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   };
   MX.icon = (name, cls = '') =>
     `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
@@ -54,7 +52,9 @@
     $$('i[data-icon]', root).forEach((el) => { el.outerHTML = MX.icon(el.dataset.icon, el.className); });
 
   /* Logo markup lives in js/logo.js. */
-  const logo = (id = 'mxh', light = false) => `<a class="logo" href="./" aria-label="${SITE.name} home">${MX.logoSVG(id, light)}</a>`;
+  /* The logo is a picture (not drawn in the page), so visitors can right-click it and choose Save image.
+     Files: assets/brand/mutex-logo.png and mutex-logo-white.png, made from the same artwork as js/logo.js. */
+  const logo = (id = 'mxh', light = false) => `<a class="logo" href="./" aria-label="${SITE.name} home"><img class="logo-full" src="assets/brand/mutex-logo${light ? '-white' : ''}.png" alt="${SITE.name}" width="1452" height="306" draggable="true"></a>`;
 
   /* ---------- Header + footer ---------- */
   const page = document.body.dataset.page;
@@ -189,7 +189,7 @@
             </div>
             <div>
               <h4>Company</h4>
-              ${list([['About us', 'about'], ['Careers', 'careers'], ['Blog', 'blog'], ['FAQs', 'faqs'], ['Refer a friend', 'referral'], ['Contact', 'contact'], ['Privacy policy', 'privacy'], ['Brand assets', 'brand'], ['Photo credits', 'photo-credits']])}
+              ${list([['About us', 'about'], ['Careers', 'careers'], ['Blog', 'blog'], ['FAQs', 'faqs'], ['Refer a friend', 'referral'], ['Contact', 'contact'], ['Privacy policy', 'privacy'], ['Photo credits', 'photo-credits']])}
             </div>
           </div>
           <div class="footer-bottom">
@@ -677,7 +677,7 @@
      Turns off the usual ways to save a photo: the right-click menu, dragging it out of the page and
      (with the CSS in styles.css) the long-press menu on phones. A determined visitor can still take a
      screenshot; no website can prevent that. */
-  const isPhoto = (el) => el && el.tagName === 'IMG';
+  const isPhoto = (el) => el && el.tagName === 'IMG' && !el.closest('.logo'); // the logo may be saved
   document.addEventListener('contextmenu', (e) => { if (isPhoto(e.target)) e.preventDefault(); });
   document.addEventListener('dragstart', (e) => { if (isPhoto(e.target)) e.preventDefault(); });
 
