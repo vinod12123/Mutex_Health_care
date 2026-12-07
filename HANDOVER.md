@@ -232,7 +232,23 @@ Photos are protected against casual copying: the right-click menu, dragging and 
 - Logos: `assets/brand/`. `mutex-logo-original.png` is the original Mutex logo, and the SVGs are traced versions. Since 4 December 2026 the health tile is a rounded square in the same Mutex blue as the wordmark (`#0f5fcb` to `#183574`, `MX.LOGO_TILE` in `js/logo.js`), with a white cross and a blue heartbeat. `favicon.ico` and the tile in `assets/og-image.png` were redrawn to match; the browser-tab icon is `assets/favicon.svg`. Since 7 December 2026 the header and footer show the logo as pictures, `assets/brand/mutex-logo.png` (colour) and `mutex-logo-white.png` (footer), 1452 px wide with a transparent background, so visitors can save them. **If the logo changes,** update `js/logo.js` and the SVG files, then make new PNGs from the SVGs (rendered in a browser so "HEALTHCARE STAFFING" uses Plus Jakarta Sans), and give the PNGs new file names: files under `/assets/` are cached for 30 days, so visitors would otherwise keep the old logo.
 - City photos: `assets/cities/`, from Wikimedia Commons under free licences, cropped and resized. Each one is listed with author and licence on `photo-credits.html`. **If you add a photo, add its credit to `build/photo-credits.json`.** Cities without a photo get a drawn scene instead.
 - Photos of people: `assets/people/`, one per page, named after the page (`travel-nursing.jpg` goes with `travel-nursing.html`). The build puts the photo behind that page's hero automatically: drop in a JPG with the page's name and rebuild. The home page (`index.html`), `employers.html` and `about.html` are hand-written, so their photos are written directly in the HTML. Some photos come from Unsplash (free licence) and many were generated with AI (Z-Image-Turbo, Apache-2.0), including the home page team and the destination explorer's travel nurses (`vibe-*.jpg`). `build/people-photos.json` records the source of each one and feeds the credits page, which says so on each AI-generated photo. Keep originals 2,400 px on the long side, sharp and with no blurred background, then run `python build/photo-sizes.py`.
-- Fonts: Source Serif 4 (headings) and Plus Jakarta Sans (text), loaded from Google Fonts.
+- Fonts: see **Fonts** below.
+
+## Fonts
+
+Both website fonts are free under the SIL Open Font License and load from Google Fonts (one link in `<head>`, set as `FONT` in `build/build.js`; the four hand-written pages carry the same link). The security policy allows `fonts.googleapis.com` and `fonts.gstatic.com` for this.
+
+| Font | Used for | Weights loaded | Set in |
+|---|---|---|---|
+| **Source Serif 4** | Headings (h1 to h4), the italic blue words in headings, the slogan on the social image | 400 to 700, normal and italic | `--font-display` in `css/styles.css` |
+| **Plus Jakarta Sans** | All other text: paragraphs, menus, buttons, forms; "HEALTHCARE STAFFING" in the logo | 400, 500, 600, 700, 800 | `--font-body` in `css/styles.css`; `js/logo.js` and the logo SVGs |
+| Segoe UI, then Arial | The form emails (email apps cannot load web fonts) | system font | `FONT` in `api/_email.js` |
+| ui-monospace / Cascadia Code / Consolas | The small code-style line on the About page ("in software, a mutex…") | system font | `.mutex-card code` in `css/styles.css` |
+
+- **MUTEX** in the logo is not a font: the letters are drawn shapes (`WORD` in `js/logo.js`), so they look the same everywhere.
+- If a font cannot load, the browser uses the next one listed: Iowan Old Style, then Georgia, for headings; the device's own font (system-ui, Segoe UI), for text.
+- The logo SVG files name Plus Jakarta Sans for "HEALTHCARE STAFFING". On a computer without it installed, a similar font is shown; the PNG logo files, the social image and the favicon already contain the right lettering.
+- To change a font: edit the Google Fonts link (`FONT` in `build/build.js` and the link in the four hand-written pages) and the `--font-display` / `--font-body` values, then run the build. Load only the weights in use.
 
 ## Open items for whoever takes this over
 
