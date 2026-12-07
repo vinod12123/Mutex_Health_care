@@ -24,6 +24,10 @@
     /* Attach résumés (PDF or Word, up to 3 MB) to the email. Larger files are not sent; the email
        names the file instead, so a recruiter can ask for it. */
     formFiles: true,
+    /* Analytics, off while empty. Google Analytics 4 Measurement ID ('G-…') and Microsoft Clarity Project ID.
+       After changing them, run the build: it allows these services in the security policy and adds the
+       cookie section to the privacy page. Visitors are asked first (js/consent.js). */
+    analytics: { ga4: '', clarity: '' },
     demoMode: false, // true = forms show a "demo, nothing was sent" note and the footer shows a demo label
   };
 

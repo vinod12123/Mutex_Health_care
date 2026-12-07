@@ -1,7 +1,7 @@
 /* Company pages: careers, blog and articles, FAQs, contact and privacy. */
 'use strict';
 
-module.exports = (L) => {
+module.exports = (L, MX) => {
   const { hero, cards, split, faq, cta, article, note, raw, form, btn, icon, listCard, contactList } = L;
   const pages = [];
 
@@ -280,6 +280,12 @@ module.exports = (L) => {
   });
 
   /* ---------- Privacy ---------- */
+  const an = (MX && MX.SITE.analytics) || {};
+  const tools = [an.ga4 && 'Google Analytics (Google)', an.clarity && 'Microsoft Clarity (Microsoft)'].filter(Boolean);
+  const cookies = tools.length ? `
+        <h2 id="cookies">Cookies and analytics</h2>
+        <p>With your permission we use ${tools.join(' and ')} to understand how visitors use this website, such as which pages are viewed and whether forms are sent, so we can improve it. These services set cookies and receive technical information such as your browser type, device and approximate location. ${an.clarity ? 'Microsoft Clarity may record how the pages are used (clicks and scrolling); what you type into forms is hidden from these recordings. ' : ''}We do not send the contents of our forms to these services, and we do not sell or share your personal information for advertising.</p>
+        <p>Nothing is loaded until you choose <b>Accept</b> in the cookie notice. You can change your choice at any time with <b>Cookie settings</b> at the bottom of every page. If your browser sends a Global Privacy Control signal, we treat it as a refusal.</p>` : '';
   pages.push({
     file: 'privacy.html', nav: 'about',
     title: 'Privacy Policy',
@@ -315,6 +321,7 @@ module.exports = (L) => {
         <p>You can ask us to update or delete the information we hold about you, or to stop contacting you, at any time. Use the details on the <a class="text-link" href="contact.html">contact page</a>.</p>
         <h2>Keeping it safe</h2>
         <p>We limit access to personal information to the people who need it to do their work, and we keep it only for as long as we need it for the purposes above or as the law requires.</p>
+        ${cookies}
         <h2>Changes to this policy</h2>
         <p>If we change this policy we will post the updated version on this page.</p>`,
       }),

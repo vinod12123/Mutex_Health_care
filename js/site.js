@@ -466,6 +466,7 @@
           return button.before(note, MX.emailInstead(form.dataset.formName || 'contact', data));
         }
         const title = (form.dataset.title || 'Thanks, we have it.').replace('{first}', MX.esc(first));
+        if (MX.track) MX.track('form_submit', { form_name: form.dataset.formName || 'contact' }); // the form's type only, never what was typed
         form.outerHTML = MX.successHTML(title, form.dataset.msg || 'We will be in touch as soon as possible.');
       });
     });

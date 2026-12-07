@@ -82,6 +82,7 @@
         <div><span>Type of cover</span><b>${MX.esc($('#reqType').value)}</b></div>
         <div><span>Reply to</span><b>${MX.esc($('#reqEmail').value.trim())}</b></div>
       </div>`;
+    if (MX.track) MX.track('form_submit', { form_name: 'staff-request' }); // the form's type only
     card.innerHTML = MX.successHTML(`Request received, ${first}.`, 'A staffing specialist will reply as soon as possible with next steps and a first look at available clinicians.', summary);
     card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });

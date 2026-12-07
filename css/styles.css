@@ -1214,3 +1214,14 @@ h1 em, h2 em, h2 .accent { font-style: normal; color: inherit; }
 
 /* The logo is a picture visitors may save (right-click or long-press), unlike the other photos */
 .logo img.logo-full { -webkit-user-drag: auto; -webkit-touch-callout: default; user-select: auto; -webkit-user-select: auto; }
+
+/* Cookie notice (js/consent.js) */
+.consent { position: fixed; left: 16px; bottom: 16px; z-index: 95; max-width: 460px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px 18px; font-size: .9rem; line-height: 1.5; }
+.consent p { margin: 0 0 12px; }
+.consent-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.footer-linkish { color: inherit; font: inherit; padding: 0; background: none; border: 0; cursor: pointer; text-align: left; }
+.footer-linkish:hover { color: var(--bg); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .consent { left: 10px; right: 10px; bottom: 10px; max-width: none; }
+  body.has-consent .assist-fab { bottom: 190px; }
+}

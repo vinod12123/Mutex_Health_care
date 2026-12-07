@@ -110,6 +110,7 @@ function layout(p, nav) {
   <script src="js/photo-versions.js"></script>${/data-state-map|data-jobs=/.test(body) ? '\n  <script src="js/usmap.js"></script>' : ''}${/data-jobs=|data-explore/.test(body) ? '\n  <script src="js/city-photos.js"></script>' : ''}
   <script src="js/logo.js"></script>
   <script src="js/site.js"></script>
+  <script src="js/consent.js"></script>
   <script src="js/page.js"></script>${/data-explore|data-quiz/.test(body) ? '\n  <script src="js/explore.js"></script>' : ''}${/id="requestCard"/.test(body) ? '\n  <script src="js/request.js"></script>' : ''}
 </body>
 </html>
@@ -297,6 +298,7 @@ HAND.forEach((p) => {
     : html.replace(/(\n\s*<link rel="icon")/, (m) => `\n  ${block}${m}`);
   html = html.replace(/<div id="site-header">[\s\S]*?<\/div>/, () => nav.header)
     .replace(/<div id="site-footer">[\s\S]*?<\/div>/, () => nav.footer);
+  if (!html.includes('js/consent.js')) html = html.replace(/(<script src="js\/site\.js[^"]*"><\/script>)/, '$1\n  <script src="js/consent.js"></script>');
   if (!html.includes('js/photo-versions.js')) html = html.replace(/(<script src="js\/data\.js[^"]*"><\/script>)/, '$1\n  <script src="js/photo-versions.js"></script>');
   out(p.file, finish(html));
 });
@@ -316,13 +318,19 @@ fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).forEach((f) => {
   }
 });
 const formOrigin = /^https?:/.test(MX.SITE.formEndpoint || '') ? new URL(MX.SITE.formEndpoint).origin : ''; // our own /api/ needs no extra origin
+const AN = MX.SITE.analytics || {};
+const GA_ON = /^G-/.test(AN.ga4 || ''), CL_ON = !!AN.clarity;
+const allow = (kind) => [
+  ...(GA_ON ? { script: ['https://www.googletagmanager.com'], connect: ['https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com'], img: ['https://*.google-analytics.com', 'https://www.googletagmanager.com'] }[kind] : []),
+  ...(CL_ON ? { script: ['https://www.clarity.ms', 'https://*.clarity.ms'], connect: ['https://*.clarity.ms', 'https://c.bing.com'], img: ['https://*.clarity.ms', 'https://c.bing.com'] }[kind] : []),
+].map((d) => ' ' + d).join('');
 const csp = [
   "default-src 'self'",
-  `script-src 'self' ${[...inline].join(' ')}`,
+  `script-src 'self' ${[...inline].join(' ')}${allow('script')}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data:",
-  `connect-src 'self'${formOrigin ? ' ' + formOrigin : ''}`,
+  `img-src 'self' data:${allow('img')}`,
+  `connect-src 'self'${formOrigin ? ' ' + formOrigin : ''}${allow('connect')}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

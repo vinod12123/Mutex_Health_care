@@ -34,6 +34,7 @@ The site is **plain HTML, CSS and JavaScript**. It has no framework and no npm p
 css/styles.css       The only stylesheet
 js/data.js           Site settings (phone, email, address, switches) + sample job data
 js/site.js           Shared header, footer, icons, form handling and sending, photo protection
+js/consent.js        Cookie notice and analytics (Google Analytics 4, Microsoft Clarity); does nothing until IDs are set
 js/home.js           Home page interactions (hiring/clinician toggle, shortlist, pay game)
 js/jobs.js           Job search page, job cards, application form
 js/employers.js      Staffing services page: sample shortlist and specialty tiles
@@ -67,6 +68,7 @@ robots.txt, llms.txt, llms-full.txt, sitemap.xml   Files for search and AI crawl
 | To change… | Edit | Then |
 |---|---|---|
 | Phone, email, address, hours | `MX.SITE` in `js/data.js` | run the build |
+| Analytics IDs (switch analytics on or off) | `MX.SITE.analytics` in `js/data.js` | run the build |
 | Home page headline numbers | `MX.HOME_STATS` in `js/data.js` | none |
 | Specialty list (names, blurbs, icons) | `MX.SPECIALTIES` in `js/data.js` | run the build |
 | Specialty page copy (both versions) | `build/specialties.js` | run the build |
@@ -175,6 +177,26 @@ Local preview: `node build/serve.js` runs the function too. Without the settings
 - `formEndpoint: '/api/send-form'`: where forms are sent (see Forms). `formFiles: true` attaches résumés.
 - `MX.HOME_STATS`: the four numbers in the dark band on the home page. `null` means "count it from the job board". Only put real company figures here. The fourth one is currently "2,500+ clinicians in our talent network".
 
+## Analytics and the cookie notice
+
+Built on 7 December 2026 and **switched off** until the IDs are added: with `analytics: { ga4: '', clarity: '' }` in `js/data.js` there is no notice, no outside script, and the security policy stays as strict as before.
+
+**To switch it on**
+1. Create the accounts: Google Analytics 4 (analytics.google.com: property for `mutexhealth.com`, US Central time, a Web data stream) and Microsoft Clarity (clarity.microsoft.com: new project). In Clarity, set **Settings → Masking → Strict**, so recordings never show what visitors type.
+2. Put the IDs in `MX.SITE.analytics`: `ga4: 'G-XXXXXXXXXX'`, `clarity: 'xxxxxxxxxx'`. Either can stay empty. The IDs are public, not secrets.
+3. Run the build. It allows only these services in the security policy (`build/build.js`) and adds the "Cookies and analytics" section to the privacy page. Then commit and push.
+4. Check with each tool's live view (GA4 Realtime, Clarity Live) after clicking Accept on the site.
+
+**How it behaves**
+- Nothing loads and no cookie is set until a visitor clicks **Accept** in the notice (bottom left; full width on phones).
+- A browser that sends **Global Privacy Control** is treated as Decline and sees no notice.
+- **Cookie settings** in the footer reopens the notice; choosing Decline removes the analytics cookies and reloads the page.
+- The scripts load only after the page has finished loading, so the first view is as fast as before; visitors who decline load nothing extra.
+- Sent forms are recorded as the event `form_submit` with only the form's type (`form_name`), never what was typed. Use `MX.track(name, details)` for more events, and never pass personal details.
+- The choice is kept in the visitor's browser (`mx-consent` in local storage).
+
+Search Console and Bing Webmaster Tools need no code: verify `mutexhealth.com` with a DNS TXT record in Search Console, submit `sitemap.xml`, then import the site into Bing from Search Console.
+
 ## Search engines and sharing
 
 - `SITE_URL` in `build/seo.js` is `https://mutexhealth.com`. It drives canonical links, `sitemap.xml`, `robots.txt`, social-sharing addresses, structured data and the `www` redirect in `vercel.json`.
@@ -215,7 +237,8 @@ Photos are protected against casual copying: the right-click menu, dragging and 
 
 - [ ] **By 14 February 2027:** reconnect the sending mailbox (Forms, steps 6 to 8), then every 75 days. Forms stop sending if this is missed.
 - [ ] Test the other five forms (request staff, talent network, referral, careers, job application with a PDF) and look at the emails in Outlook on a computer and a phone.
-- [ ] Google Search Console and Bing Webmaster Tools: verify mutexhealth.com and submit `https://mutexhealth.com/sitemap.xml`.
+- [ ] Google Search Console and Bing Webmaster Tools: verify mutexhealth.com and submit `https://mutexhealth.com/sitemap.xml` (see Analytics).
+- [ ] Switch analytics on: add the Google Analytics and Clarity IDs (see Analytics and the cookie notice).
 - [ ] Google Business Profile: same name, address and phone as the site.
 - [ ] Add official profile links (LinkedIn and others) to the organization data in `build/seo.js` as `sameAs`.
 - [ ] Run Lighthouse and Google's Rich Results Test on the live site. Neither has been run.
@@ -242,6 +265,7 @@ Recent changes:
 | `51cb9eb` | 1 Dec 2026 | Branded layout for the form emails |
 | `f06409a` | 2 Dec 2026 | Git guard (`.githooks/`) and the Claude skill `soc-git-guard` |
 | `f6b9557` | 4 Dec 2026 | Logo changed to a rounded Mutex-blue health tile: logo code, brand SVGs, favicon, social image, email header |
+| (this change) | 7 Dec 2026 | Cookie notice and analytics support (GA4, Clarity), off until IDs are added; privacy page section added automatically when on |
 | `6ad5616`, `fd7d52d` | 7 Dec 2026 | A brand assets page was added, then removed at the owner's request; instead, the header and footer logo can be saved with right-click |
 
 See `git log` for the full list.
