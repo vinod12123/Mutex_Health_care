@@ -6,11 +6,13 @@
 | Code | https://github.com/vinod12123/Mutex_Health_care (branch `main`, the only repository in use) |
 | Hosting | Vercel, no build step (static files and clean addresses, set up in `vercel.json`) |
 | Contact details on the site | +1 (214) 430-8863 · info@mutexhealth.com · 9355 John W. Elliott Dr #25, Frisco, TX 75033 · Mon–Fri 8am–6pm CT |
-| Last reviewed | 30 November 2026 |
+| Last reviewed | 7 December 2026 |
 
-**Status on 30 November 2026**
+**Status on 7 December 2026**
 
-- **Working:** mutexhealth.com serves the latest code. Pages, security headers, search markup and the `www` redirect are checked, and the internal files (`HANDOVER.md`, `build/`, `.claude/`) are not served from it.
+- **Working:** mutexhealth.com serves the latest code. Pages, security headers, search markup and the `www` redirect are checked, and the internal files (`HANDOVER.md`, `build/`, `.claude/`, `.githooks/`) are not served from it.
+- **Forms:** connected on 1 December 2026. They send from `noreply@mutexhealth.com` to `contact@mutexhealth.com`; a contact-form test was received. **Reconnect the mailbox by 14 February 2027** (see Forms).
+- **Logo:** rounded Mutex-blue health tile since 4 December 2026. Visitors can right-click the header or footer logo to save it.
 
 See **Open items** for what is left.
 
@@ -39,8 +41,8 @@ js/request.js        Three-step request-staff form on the Contact page
 js/explore.js        Destination explorer and assignment-style quiz
 js/usmap.js          Interactive US map
 js/city-photos.js    Which city photo goes with which job location
-js/logo.js, page.js  Logo drawing, small per-page behaviour
-assets/brand/        Logos (SVG + the original PNG)
+js/logo.js, page.js  Logo artwork as code (source of the SVG and PNG files), small per-page behaviour
+assets/brand/        Logos: SVG files, mutex-logo.png and mutex-logo-white.png (shown in the header and footer), the original PNG
 assets/cities/       City photos used on job cards (credited on photo-credits.html)
 assets/og-image.png  Image shown when a link is shared on social media
 build/seo-content.js Search titles, descriptions and extra questions and answers
@@ -143,9 +145,9 @@ There are six forms:
 | `careers` | `careers.html` (jobs at Mutex itself) | name, email, area, link, message |
 | `staff-request` | Request-staff form on the Contact page (`contact.html#request`, script `js/request.js`) | roles, headcount, facility, state, timing, cover, contact details, note |
 
-**Forms are emailed through the company's Microsoft 365 mailbox by our own Vercel Function**, `api/send-form.js`. There is no third-party form service and no npm package. The browser sends each submission as JSON (form name, page, fields, and a résumé as base64) to `/api/send-form`. The function checks it, drops spam (the hidden `_gotcha` field), and sends one email per submission with Microsoft Graph, "as" the company mailbox. The email's subject names the form and the person, Reply goes to the person who filled in the form, and a résumé (PDF or Word, up to 3 MB) is attached. Only this site's own pages can use the function.
+**Forms are emailed through the company's Microsoft 365 mailbox by our own Vercel Function**, `api/send-form.js`. There is no third-party form service and no npm package. The browser sends each submission as JSON (form name, page, fields, and a résumé as base64) to `/api/send-form`. The function checks it, drops spam (the hidden `_gotcha` field), and sends one email per submission with Microsoft Graph, "as" the company mailbox. The email's subject names the form and the person, Reply goes to the person who filled in the form, and a résumé (PDF or Word, up to 3 MB) is attached. The email layout (blue header with the logo tile, the person's name, Reply and Call buttons, a details table) is in `api/_email.js`; edit colours, labels and field order there. Only this site's own pages can use the function.
 
-Until the settings below are added in Vercel, the function answers 503 and visitors see the phone number and email instead of a false "sent". Below that message, "Email us your answers instead" opens the visitor's own email app with their answers filled in, addressed to `MX.SITE.email` (`MX.emailInstead` in `js/site.js`). The visitor still has to press send and attach any file; long answers are cut short. So the site is safe to deploy before the setup is finished.
+If the settings below are missing or the mailbox connection has expired, the function answers 503 and visitors see the phone number and email instead of a false "sent". Below that message, "Email us your answers instead" opens the visitor's own email app with their answers filled in, addressed to `MX.SITE.email` (`MX.emailInstead` in `js/site.js`). The visitor still has to press send and attach any file; long answers are cut short. So the site is safe to deploy before the setup is finished.
 
 ### One-time setup (Microsoft Entra + Vercel, no commands)
 
@@ -200,17 +202,19 @@ The "sample shortlist" of clinicians on the home page and on `employers.html` (`
 
 `vercel.json` (generated) sends a strict content security policy. It allows only the site's own scripts, Google Fonts and same-origin images, and no frames from other sites. If you add a third-party script, font or embed, such as analytics, a chat widget or a map embed, allow it in the `csp` list in `build/build.js`, or browsers will block it.
 
-Photos are protected against casual copying: the right-click menu, dragging and the long-press save menu are turned off on images, and `Cross-Origin-Resource-Policy: same-origin` stops other websites from embedding them. Screenshots cannot be prevented.
+Photos are protected against casual copying: the right-click menu, dragging and the long-press save menu are turned off on images, **except the logo** in the header and footer, which visitors may save (`isPhoto` in `js/site.js`, `.logo img` in `css/styles.css`); and `Cross-Origin-Resource-Policy: same-origin` stops other websites from embedding them. Screenshots cannot be prevented.
 
 ## Assets and credits
 
-- Logos: `assets/brand/`. `mutex-logo-original.png` is the original Mutex logo, and the SVGs are traced versions. Since 4 December 2026 the health tile is a rounded square in the same Mutex blue as the wordmark (`#0f5fcb` to `#183574`, `MX.LOGO_TILE` in `js/logo.js`), with a white cross and a blue heartbeat. `favicon.ico` and the tile in `assets/og-image.png` were redrawn to match; the browser-tab icon is `assets/favicon.svg`.
+- Logos: `assets/brand/`. `mutex-logo-original.png` is the original Mutex logo, and the SVGs are traced versions. Since 4 December 2026 the health tile is a rounded square in the same Mutex blue as the wordmark (`#0f5fcb` to `#183574`, `MX.LOGO_TILE` in `js/logo.js`), with a white cross and a blue heartbeat. `favicon.ico` and the tile in `assets/og-image.png` were redrawn to match; the browser-tab icon is `assets/favicon.svg`. Since 7 December 2026 the header and footer show the logo as pictures, `assets/brand/mutex-logo.png` (colour) and `mutex-logo-white.png` (footer), 1452 px wide with a transparent background, so visitors can save them. **If the logo changes,** update `js/logo.js` and the SVG files, then make new PNGs from the SVGs (rendered in a browser so "HEALTHCARE STAFFING" uses Plus Jakarta Sans), and give the PNGs new file names: files under `/assets/` are cached for 30 days, so visitors would otherwise keep the old logo.
 - City photos: `assets/cities/`, from Wikimedia Commons under free licences, cropped and resized. Each one is listed with author and licence on `photo-credits.html`. **If you add a photo, add its credit to `build/photo-credits.json`.** Cities without a photo get a drawn scene instead.
 - Photos of people: `assets/people/`, one per page, named after the page (`travel-nursing.jpg` goes with `travel-nursing.html`). The build puts the photo behind that page's hero automatically: drop in a JPG with the page's name and rebuild. The home page (`index.html`), `employers.html` and `about.html` are hand-written, so their photos are written directly in the HTML. Some photos come from Unsplash (free licence) and many were generated with AI (Z-Image-Turbo, Apache-2.0), including the home page team and the destination explorer's travel nurses (`vibe-*.jpg`). `build/people-photos.json` records the source of each one and feeds the credits page, which says so on each AI-generated photo. Keep originals 2,400 px on the long side, sharp and with no blurred background, then run `python build/photo-sizes.py`.
 - Fonts: Source Serif 4 (headings) and Plus Jakarta Sans (text), loaded from Google Fonts.
 
 ## Open items for whoever takes this over
 
+- [ ] **By 14 February 2027:** reconnect the sending mailbox (Forms, steps 6 to 8), then every 75 days. Forms stop sending if this is missed.
+- [ ] Test the other five forms (request staff, talent network, referral, careers, job application with a PDF) and look at the emails in Outlook on a computer and a phone.
 - [ ] Google Search Console and Bing Webmaster Tools: verify mutexhealth.com and submit `https://mutexhealth.com/sitemap.xml`.
 - [ ] Google Business Profile: same name, address and phone as the site.
 - [ ] Add official profile links (LinkedIn and others) to the organization data in `build/seo.js` as `sameAs`.
@@ -233,5 +237,11 @@ Recent changes:
 | `6399863` | 30 Nov 2026 | Site address switched to mutexhealth.com; unique titles and descriptions; richer structured data; Q&A on 11 pages; `llms-full.txt`; real photo widths; `www` redirect |
 | `f6ae336` | 30 Nov 2026 | `www` redirect also covers the home page |
 | `ec6b443` | 30 Nov 2026 | Copy updates, email button on failed forms, narrow-phone layout fixes |
+| `1c69dc4` | 1 Dec 2026 | Forms send as one mailbox with delegated permission and an encrypted token; connect page `/api/connect-mail` |
+| `8f6c05e` | 1 Dec 2026 | `.env.example` (setting names only) and `.gitignore` for real `.env` files |
+| `51cb9eb` | 1 Dec 2026 | Branded layout for the form emails |
+| `f06409a` | 2 Dec 2026 | Git guard (`.githooks/`) and the Claude skill `soc-git-guard` |
+| `f6b9557` | 4 Dec 2026 | Logo changed to a rounded Mutex-blue health tile: logo code, brand SVGs, favicon, social image, email header |
+| `6ad5616`, `fd7d52d` | 7 Dec 2026 | A brand assets page was added, then removed at the owner's request; instead, the header and footer logo can be saved with right-click |
 
 See `git log` for the full list.
