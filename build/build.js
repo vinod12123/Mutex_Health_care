@@ -110,7 +110,7 @@ function layout(p, nav) {
   <script src="js/photo-versions.js"></script>${/data-state-map|data-jobs=/.test(body) ? '\n  <script src="js/usmap.js"></script>' : ''}${/data-jobs=|data-explore/.test(body) ? '\n  <script src="js/city-photos.js"></script>' : ''}
   <script src="js/logo.js"></script>
   <script src="js/site.js"></script>
-  <script src="js/page.js"></script>${/data-explore|data-quiz/.test(body) ? '\n  <script src="js/explore.js"></script>' : ''}${/id="requestCard"/.test(body) ? '\n  <script src="js/request.js"></script>' : ''}
+  <script src="js/page.js"></script>${/data-explore|data-quiz/.test(body) ? '\n  <script src="js/explore.js"></script>' : ''}${/data-copy-(img|svg)/.test(body) ? '\n  <script src="js/brand.js"></script>' : ''}${/id="requestCard"/.test(body) ? '\n  <script src="js/request.js"></script>' : ''}
 </body>
 </html>
 `;

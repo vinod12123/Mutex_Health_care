@@ -1211,3 +1211,18 @@ h1 em, h2 em, h2 .accent { font-style: normal; color: inherit; }
   .request-nav { flex-wrap: wrap; }
   .request-nav .btn { padding-inline: 18px; }
 }
+
+/* Brand assets page */
+.brand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+.brand-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.brand-preview { background: #fff; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; padding: 28px; }
+.brand-preview.dark { background: #0a1f44; }
+.brand-preview img { max-width: 82%; max-height: 72%; width: auto; height: auto; -webkit-touch-callout: default; user-select: auto; pointer-events: auto; }
+.brand-body { padding: 20px 22px 22px; }
+.brand-body h3 { margin: 0 0 4px; }
+.brand-body p { color: var(--muted); margin: 0 0 14px; }
+.brand-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.brand-row > b { width: 100%; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.brand-row .btn { gap: 6px; }
+.brand-row .btn small { color: var(--muted); font-weight: 500; margin-left: 2px; }
+.brand-row .icon { width: 16px; height: 16px; }
