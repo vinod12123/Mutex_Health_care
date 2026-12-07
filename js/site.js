@@ -149,6 +149,19 @@
         </div></div>
       </header>`;
     const header = $('.site-header');
+    /* The top logo refreshes the page the visitor is on and starts it again from the top (the reload code
+       further down does the scrolling). Ctrl/Cmd-click or middle-click still opens the page in a new tab. */
+    const topLogo = $('.logo', header);
+    topLogo.href = location.pathname + location.search;
+    topLogo.setAttribute('aria-label', `${SITE.name}: refresh this page`);
+    topLogo.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      location.reload();
+    });
     const burger = $('.burger', header);
     burger.addEventListener('click', () => {
       const open = header.classList.toggle('open');
