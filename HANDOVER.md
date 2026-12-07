@@ -202,6 +202,7 @@ Search Console and Bing Webmaster Tools need no code: verify `mutexhealth.com` w
 - `SITE_URL` in `build/seo.js` is `https://mutexhealth.com`. It drives canonical links, `sitemap.xml`, `robots.txt`, social-sharing addresses, structured data and the `www` redirect in `vercel.json`.
 - Search titles, descriptions and the extra question-and-answer sections are in `build/seo-content.js`. The build stops if two pages share a title. `llms-full.txt` (generated) holds the text of the main pages for AI assistants.
 - `UPDATED` in `build/seo.js` is the "last changed" date shown to search engines for every page (and in `sitemap.xml`). Update it when content changes. `PUBLISHED` is the date the articles were first published.
+- The privacy policy shows "Last updated" from `PRIVACY_UPDATED` in `build/pages-company.js` (7 December 2026). Change it whenever the policy text changes.
 - The opening hours given to search engines are typed in `build/seo.js`. Keep them in step with `MX.SITE.hours`.
 - Every page gets a title, description, Open Graph tags and JSON-LD structured data (organization with contact details and hours, services, breadcrumbs, FAQs, articles). FAQ data always matches questions visible on the page. There is deliberately no job-posting markup while the jobs are samples.
 - Eleven pages got visible Q&A sections on 30 November 2026: the eight `staffing-*` pages, pay and benefits, licensure and workforce solutions.

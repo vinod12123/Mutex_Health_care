@@ -280,6 +280,7 @@ module.exports = (L, MX) => {
   });
 
   /* ---------- Privacy ---------- */
+  const PRIVACY_UPDATED = '2026-12-07'; // change this whenever the policy text changes
   const an = (MX && MX.SITE.analytics) || {};
   const tools = [an.ga4 && 'Google Analytics (Google)', an.clarity && 'Microsoft Clarity (Microsoft)'].filter(Boolean);
   const cookies = tools.length ? `
@@ -300,6 +301,7 @@ module.exports = (L, MX) => {
       note('This is a starting draft, not legal advice. Have it reviewed by counsel and completed with your actual practices and effective date before launch.'),
       article({
         html: `
+        <p class="post-meta"><b>Last updated:</b> <time datetime="${PRIVACY_UPDATED}">${new Date(PRIVACY_UPDATED + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time></p>
         <h2>Who we are</h2>
         <p>Mutex Healthcare Staffing places healthcare professionals with healthcare organizations. This policy explains how we handle personal information collected through this website and in the course of our staffing services.</p>
         <h2>Information we collect</h2>
