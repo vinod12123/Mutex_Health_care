@@ -190,7 +190,7 @@ Built on 7 December 2026 and **switched off** until the IDs are added: with `ana
 **How it behaves**
 - Nothing loads and no cookie is set until a visitor clicks **Accept** in the notice (bottom left; full width on phones).
 - A browser that sends **Global Privacy Control** is treated as Decline and sees no notice.
-- **Cookie settings** in the footer reopens the notice; choosing Decline removes the analytics cookies and reloads the page.
+- The **Cookie settings** button in the privacy policy (cookie section) reopens the notice; choosing Decline removes the analytics cookies and reloads the page. There is no footer link.
 - The scripts load only after the page has finished loading, so the first view is as fast as before; visitors who decline load nothing extra.
 - Sent forms are recorded as the event `form_submit` with only the form's type (`form_name`), never what was typed. Use `MX.track(name, details)` for more events, and never pass personal details.
 - The choice is kept in the visitor's browser (`mx-consent` in local storage).

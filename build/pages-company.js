@@ -285,7 +285,7 @@ module.exports = (L, MX) => {
   const cookies = tools.length ? `
         <h2 id="cookies">Cookies and analytics</h2>
         <p>With your permission we use ${tools.join(' and ')} to understand how visitors use this website, such as which pages are viewed and whether forms are sent, so we can improve it. These services set cookies and receive technical information such as your browser type, device and approximate location. ${an.clarity ? 'Microsoft Clarity may record how the pages are used (clicks and scrolling); what you type into forms is hidden from these recordings. ' : ''}We do not send the contents of our forms to these services, and we do not sell or share your personal information for advertising.</p>
-        <p>Nothing is loaded until you choose <b>Accept</b> in the cookie notice. You can change your choice at any time with <b>Cookie settings</b> at the bottom of every page. If your browser sends a Global Privacy Control signal, we treat it as a refusal.</p>` : '';
+        <p>Nothing is loaded until you choose <b>Accept</b> in the cookie notice. You can change your choice at any time here: <button class="btn btn-ghost btn-sm" type="button" data-consent-open>Cookie settings</button> If your browser sends a Global Privacy Control signal, we treat it as a refusal.</p>` : '';
   pages.push({
     file: 'privacy.html', nav: 'about',
     title: 'Privacy Policy',

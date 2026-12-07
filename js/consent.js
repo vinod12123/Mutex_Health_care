@@ -5,7 +5,8 @@
    - Nothing is loaded or stored until the visitor clicks Accept.
    - A browser that sends Global Privacy Control (a "do not sell or share" signal) is treated as Decline.
    - The scripts load only after the page has finished loading, so they never slow down the first view.
-   - "Cookie settings" in the footer lets a visitor change their mind; declining removes the analytics cookies.
+   - The "Cookie settings" button in the privacy policy lets a visitor change their mind; declining removes the
+     analytics cookies.
    - MX.track(name, details) records an event, such as a form being sent. Never pass names, emails or text
      a visitor typed. */
 (function () {
@@ -81,19 +82,11 @@
     });
   }
 
-  /* footer link to change the choice */
-  function footerLink() {
-    const list = document.querySelector('.site-footer .footer-grid div:last-child ul');
-    if (!list || list.querySelector('[data-consent-open]')) return;
-    const li = document.createElement('li');
-    li.innerHTML = '<button class="linkish footer-linkish" type="button" data-consent-open>Cookie settings</button>';
-    list.append(li);
-    li.querySelector('button').addEventListener('click', show);
-  }
+  /* "Cookie settings" buttons (in the privacy policy) reopen the notice */
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-consent-open]')) show(); });
 
   const choice = read();
   if (gpc && choice !== 'yes') save('no');
   if (read() === 'yes') later(load);
   else if (!read()) later(show);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', footerLink); else footerLink();
 })();
