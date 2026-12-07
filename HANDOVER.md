@@ -12,7 +12,7 @@
 
 - **Working:** mutexhealth.com serves the latest code. Pages, security headers, search markup and the `www` redirect are checked, and the internal files (`HANDOVER.md`, `build/`, `.claude/`, `.githooks/`) are not served from it.
 - **Forms:** connected on 1 December 2026. They send from `noreply@mutexhealth.com` to `contact@mutexhealth.com`; a contact-form test was received. **Reconnect the mailbox by 14 February 2027** (see Forms).
-- **Logo:** rounded Mutex-blue health tile since 4 December 2026. Visitors can right-click the header or footer logo to save it. Clicking the top logo refreshes the current page and returns to the top (it does not go to the home page); the footer logo still links home.
+- **Logo:** rounded Mutex-blue health tile since 4 December 2026. Visitors can right-click the header or footer logo to save it. Clicking the top logo goes to the home page at the top; on the home page it reloads it at the top. The footer logo also links home.
 
 See **Open items** for what is left.
 

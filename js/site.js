@@ -149,13 +149,13 @@
         </div></div>
       </header>`;
     const header = $('.site-header');
-    /* The top logo refreshes the page the visitor is on and starts it again from the top (the reload code
-       further down does the scrolling). Ctrl/Cmd-click or middle-click still opens the page in a new tab. */
+    /* The top logo goes to the home page, which opens at the top. On the home page itself it reloads the page
+       and starts again from the top (the reload code further down does the scrolling).
+       Ctrl/Cmd-click or middle-click still opens the home page in a new tab. */
     const topLogo = $('.logo', header);
-    topLogo.href = location.pathname + location.search;
-    topLogo.setAttribute('aria-label', `${SITE.name}: refresh this page`);
     topLogo.addEventListener('click', (e) => {
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      if (!/^\/(index(\.html)?)?$/.test(location.pathname)) return; // another page: normal link to the home page
       e.preventDefault();
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if (location.hash) history.replaceState(null, '', location.pathname + location.search);
