@@ -265,7 +265,7 @@ Recent changes:
 | `51cb9eb` | 1 Dec 2026 | Branded layout for the form emails |
 | `f06409a` | 2 Dec 2026 | Git guard (`.githooks/`) and the Claude skill `soc-git-guard` |
 | `f6b9557` | 4 Dec 2026 | Logo changed to a rounded Mutex-blue health tile: logo code, brand SVGs, favicon, social image, email header |
-| (this change) | 7 Dec 2026 | Cookie notice and analytics support (GA4, Clarity), off until IDs are added; privacy page section added automatically when on |
+| `a13fbbf` | 7 Dec 2026 | Cookie notice and analytics support (GA4, Clarity), off until IDs are added; privacy page section added automatically when on |
 | `6ad5616`, `fd7d52d` | 7 Dec 2026 | A brand assets page was added, then removed at the owner's request; instead, the header and footer logo can be saved with right-click |
 
 See `git log` for the full list.
